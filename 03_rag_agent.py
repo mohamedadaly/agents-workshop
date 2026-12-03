@@ -253,10 +253,17 @@ def build_agent(
 
     # 1. Model — reasons and writes the final answer. temperature=0 keeps
     # answers and source citations consistent; validate_model_on_init fails
-    # fast if it isn't pulled yet. (RAGTools builds its own embeddings model
-    # separately — a different Ollama model doing a different job, turning
-    # text into vectors rather than writing answers.)
-    llm = ChatOllama(model=model, base_url=base_url, validate_model_on_init=True, temperature=0)
+    # fast if it isn't pulled yet. num_ctx raises Ollama's 4k default so
+    # multi-step tool results don't evict the conversation. (RAGTools builds
+    # its own embeddings model separately — a different Ollama model doing a
+    # different job, turning text into vectors rather than writing answers.)
+    llm = ChatOllama(
+        model=model,
+        base_url=base_url,
+        validate_model_on_init=True,
+        temperature=0,
+        num_ctx=16384,
+    )
 
     # 2. Tools — RAGTools' __init__ does all the indexing work (reuse an
     # existing on-disk collection, or build one from scratch) before this

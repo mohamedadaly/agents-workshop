@@ -64,7 +64,15 @@ def build_agent(model: str, base_url: str, db_uri: str, max_steps: int):
 
     # 1. Model — a local Ollama model. temperature=0 keeps SQL generation
     # deterministic; validate_model_on_init fails fast if it isn't pulled yet.
-    llm = ChatOllama(model=model, base_url=base_url, validate_model_on_init=True, temperature=0)
+    # num_ctx raises Ollama's 4k default so multi-step tool results don't
+    # evict the conversation.
+    llm = ChatOllama(
+        model=model,
+        base_url=base_url,
+        validate_model_on_init=True,
+        temperature=0,
+        num_ctx=16384,
+    )
 
     # 2. Tools — SQLDatabaseToolkit wraps the DB connection into four
     # ready-made LangChain tools: sql_db_list_tables, sql_db_schema,
@@ -129,7 +137,7 @@ with st.sidebar:
     model = st.selectbox(
         "Model",
         [
-            "qwen3.5:4b-mlx",
+            "qwen3.5:4b",
             "gemma4:e4b",
             "nemotron-3-nano:4b",
         ],

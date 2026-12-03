@@ -1,12 +1,12 @@
 """SQL agent with an explicit ReAct loop (LangChain + Ollama) — Streamlit chat app.
 
-Unlike `01_deep_agent_streamlit.py`, this version doesn't use `deepagents.create_deep_agent`
+Unlike `01_deep_agent.py`, this version doesn't use `deepagents.create_deep_agent`
 or a LangGraph checkpointer. The tool-calling loop and the conversation history are both
 plain Python, so every step is visible here instead of inside a library.
 
 Run with:
     uv add streamlit langchain-ollama langchain-community mlflow ddgs
-    uv run streamlit run 02_deep_agent_detail_streamlit.py
+    uv run streamlit run 02_deep_agent_detail.py
 
 View traces with:
     uv run mlflow ui --backend-store-uri sqlite:///data/mlflow.db
@@ -391,8 +391,11 @@ def build_agent(model: str, base_url: str, db_uri: str):
 
     # 1. Model — a local Ollama model. temperature=0 keeps SQL generation
     # deterministic; validate_model_on_init fails fast if it isn't pulled yet.
+    # num_ctx raises Ollama's 4k default so multi-step tool results don't
+    # evict the conversation.
     llm = ChatOllama(model=model, base_url=base_url, 
-                     validate_model_on_init=True, temperature=0)
+                     validate_model_on_init=True, temperature=0,
+                     num_ctx=16384)
     db = SQLDatabase.from_uri(db_uri)
 
     # 2. Tools — bind_tools() accepts plain functions and bound methods alike,
