@@ -30,8 +30,8 @@ html,body{height:100%;background:#05060a;overflow:hidden;}
 <div class="slide-stage active" data-index="0">
 <section id="f2968a52" data-transition="fade" style="background:#0d0f13">
   <div id="4a7fc483" style="position:absolute; top:50%; left:128px; width:1500px; display:flex; flex-direction:column; gap:32px; transform:translateY(-50%)">
-    <p style="font-family:monospace; font-size:28px; color:#f2b544">// AGENTS WORKSHOP</p>
-    <h1 style="font-family:sans-serif; font-size:128px; font-weight:700; line-height:1.05; color:#f5f4f0">Agents Workshop</h1>
+    <p style="font-family:monospace; font-size:28px; color:#f2b544">// AGENTS TUTORIAL</p>
+    <h1 style="font-family:sans-serif; font-size:128px; font-weight:700; line-height:1.05; color:#f5f4f0">Agents Tutorial</h1>
     <p style="font-family:sans-serif; font-size:40px; line-height:1.4; color:#c7cbd6">Smart Agents in 10 minutes: SQL Agent</p>
     <div style="display:flex; flex-direction:row; gap:16px">
       <div style="display:flex; flex-direction:column; padding:16px 32px; background:#14161c; border:1px solid #2a2e3a; border-radius:256px">
@@ -45,9 +45,6 @@ html,body{height:100%;background:#05060a;overflow:hidden;}
       </div>
       <div style="display:flex; flex-direction:column; padding:16px 32px; background:#14161c; border:1px solid #2a2e3a; border-radius:256px">
         <p style="font-family:monospace; font-size:24px; color:#c7cbd6">Streamlit</p>
-      </div>
-      <div style="display:flex; flex-direction:column; padding:16px 32px; background:#14161c; border:1px solid #2a2e3a; border-radius:256px">
-        <p style="font-family:monospace; font-size:24px; color:#c7cbd6">Gradio</p>
       </div>
       <div style="display:flex; flex-direction:column; padding:16px 32px; background:#14161c; border:1px solid #2a2e3a; border-radius:256px">
         <p style="font-family:monospace; font-size:24px; color:#c7cbd6">MLflow</p>
@@ -68,7 +65,7 @@ html,body{height:100%;background:#05060a;overflow:hidden;}
 <p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:56px;color:#f2b544;width:140px">01</p>
 <div style="display:flex;flex-direction:column;gap:10px">
 <h3 style="font-size:36px;font-weight:600;color:#f5f4f0">Setup Guide</h3>
-<p style="font-size:28px;color:#a6abba">Setup steps for the SQL deep agent workshop.</p>
+<p style="font-size:28px;color:#a6abba">Per-OS setup for Git, VS Code, uv, Ollama, and the model.</p>
 </div>
 </div>
 <div style="display:flex;gap:48px;align-items:flex-start;padding:40px 0;border-top:1px solid #2a2e3a">
@@ -89,189 +86,266 @@ html,body{height:100%;background:#05060a;overflow:hidden;}
 </section>
 </div>
 <div class="slide-stage" data-index="2">
-<section id="cover" data-transition="fade" style="display:flex; flex-direction:column; gap:40px; align-items:start; justify-content:center; padding:128px; background:#0d0f13">
-  <p style="font-family:monospace; font-size:28px; color:#f2b544">// SETUP GUIDE</p>
-  <h1 style="font-family:sans-serif; font-size:128px; font-weight:700; line-height:1.05; color:#f5f4f0">Smart Agent in 10 minutes</h1>
-  <p style="font-family:sans-serif; font-size:40px; font-weight:400; color:#c7cbd6"></p>
-  <div style="display:flex; flex-direction:row; gap:20px">
-    <div style="display:flex; flex-direction:column; padding:16px 32px; background:#14161c; border:1px solid #2a2e3a; border-radius:256px">
-      <p style="font-family:monospace; font-size:26px; color:#c7cbd6">Git</p>
-    </div>
-    <div style="display:flex; flex-direction:column; padding:16px 32px; background:#14161c; border:1px solid #2a2e3a; border-radius:256px">
-      <p style="font-family:monospace; font-size:26px; color:#c7cbd6">Ollama</p>
-    </div>
-    <div style="display:flex; flex-direction:column; padding:16px 32px; background:#14161c; border:1px solid #2a2e3a; border-radius:256px">
-      <p style="font-family:monospace; font-size:26px; color:#c7cbd6">uv</p>
-    </div>
-    <div style="display:flex; flex-direction:column; padding:16px 32px; background:#14161c; border:1px solid #2a2e3a; border-radius:256px">
-      <p style="font-family:monospace; font-size:26px; color:#c7cbd6">Streamlit</p>
-    </div>
-    <div style="display:flex; flex-direction:column; padding:16px 32px; background:#14161c; border:1px solid #2a2e3a; border-radius:256px">
-      <p style="font-family:monospace; font-size:26px; color:#c7cbd6">Gradio</p>
-    </div>
-    <div style="display:flex; flex-direction:column; padding:16px 32px; background:#14161c; border:1px solid #2a2e3a; border-radius:256px">
-      <p style="font-family:monospace; font-size:26px; color:#c7cbd6">MLflow</p>
-    </div>
-  </div>
-  <p style="position:absolute; bottom:64px; left:128px; font-family:sans-serif; font-size:24px; color:#a6abba">8 steps · about 15 minutes</p>
+<section id="setup-detail" data-transition="fade" style="background:#0d0f13;color:#e8e6df;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;padding:128px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:40px">
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:28px;color:#f2b544">// SETUP GUIDE</p>
+<h1 style="font-size:104px;font-weight:700;line-height:1.1;color:#f5f4f0">Install the Toolchain</h1>
+<p style="font-size:36px;color:#c7cbd6;max-width:1500px">Everything you need, from a clean machine to a running agent &mdash; exact commands for <b style="color:#e8e6df">Windows</b>, <b style="color:#e8e6df">Linux</b>, and <b style="color:#e8e6df">macOS</b>.</p>
+<p style="font-size:28px;color:#a6abba">You need: a terminal, about 10 GB of free disk, 8 GB+ of RAM, and an internet connection &mdash; roughly 20 minutes.</p>
+<div style="display:flex;gap:20px;align-items:center">
+<div style="border:1px solid #2a2e3a;border-radius:16px;padding:24px 36px;background:#14161c"><p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:28px;color:#c7cbd6">Git</p></div>
+<div style="border:1px solid #2a2e3a;border-radius:16px;padding:24px 36px;background:#14161c"><p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:28px;color:#c7cbd6">VS Code</p></div>
+<div style="border:1px solid #2a2e3a;border-radius:16px;padding:24px 36px;background:#14161c"><p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:28px;color:#c7cbd6">uv</p></div>
+<div style="border:1px solid #2a2e3a;border-radius:16px;padding:24px 36px;background:#14161c"><p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:28px;color:#c7cbd6">Ollama</p></div>
+<div style="border:1px solid #f2b544;border-radius:16px;padding:24px 36px;background:#14161c"><p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:28px;color:#f2b544">qwen3.5:4b</p></div>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-tutorial &middot; setup guide</p>
+<p style="position:absolute;right:128px;bottom:64px;font-size:24px;color:#a6abba">8 steps</p>
 </section>
 </div>
 <div class="slide-stage" data-index="3">
-<section id="git" data-transition="fade" style="background:#14161c;color:#e8e6df;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;justify-content:flex-start;gap:56px">
+<section id="setup-git" data-transition="fade" style="background:#14161c;color:#e8e6df;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;justify-content:flex-start;gap:32px">
 <div style="display:flex;flex-direction:column;gap:16px">
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:28px;color:#f2b544">STEP 1</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:28px;color:#f2b544">1 &middot; VERSION CONTROL</p>
 <h2 style="font-size:72px;font-weight:700;color:#f5f4f0">Install Git</h2>
 </div>
-<div style="display:flex;flex-direction:column;gap:24px">
-<div style="display:flex;gap:32px;align-items:center">
-<p style="width:280px;font-size:32px;font-weight:600;color:#c7cbd6">macOS</p>
-<div style="background:#1f222b;border:1px solid #2a2e3a;border-radius:12px;padding:24px 32px;flex:1"><p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:28px;color:#5fd68f">$ brew install git</p></div>
+<div style="display:flex;gap:28px;flex:1">
+<div style="flex:1;display:flex;flex-direction:column;gap:14px;background:#1f222b;border:1px solid #2a2e3a;border-radius:16px;padding:32px">
+<h3 style="font-size:32px;font-weight:600;color:#f5f4f0">Windows</h3>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;letter-spacing:0.08em;color:#7f8596">INSTALL</p>
+<div style="background:#14161c;border:1px solid #2a2e3a;border-radius:10px;padding:16px 20px"><p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;line-height:1.5;color:#5fd68f;overflow-wrap:anywhere">winget install --id Git.Git -e --source winget</p></div>
+<p style="font-size:22px;color:#a6abba">or the installer at <b style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-weight:400;color:#c7cbd6">git-scm.com/download/win</b></p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;letter-spacing:0.08em;color:#7f8596">VERIFY</p>
+<div style="background:#14161c;border:1px solid #2a2e3a;border-radius:10px;padding:16px 20px"><p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;line-height:1.5;color:#e8e6df;overflow-wrap:anywhere">$ git --version</p></div>
 </div>
-<div style="display:flex;gap:32px;align-items:center">
-<p style="width:280px;font-size:32px;font-weight:600;color:#c7cbd6">Windows</p>
-<div style="background:#1f222b;border:1px solid #2a2e3a;border-radius:12px;padding:24px 32px;flex:1"><p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:28px;color:#e8e6df">git-scm.com/downloads</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:14px;background:#1f222b;border:1px solid #2a2e3a;border-radius:16px;padding:32px">
+<h3 style="font-size:32px;font-weight:600;color:#f5f4f0">macOS</h3>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;letter-spacing:0.08em;color:#7f8596">INSTALL</p>
+<div style="background:#14161c;border:1px solid #2a2e3a;border-radius:10px;padding:16px 20px"><p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;line-height:1.5;color:#5fd68f;overflow-wrap:anywhere">xcode-select --install</p></div>
+<p style="font-size:22px;color:#a6abba">Includes Apple&rsquo;s Command Line Tools. Homebrew: <b style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-weight:400;color:#c7cbd6">brew install git</b></p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;letter-spacing:0.08em;color:#7f8596">VERIFY</p>
+<div style="background:#14161c;border:1px solid #2a2e3a;border-radius:10px;padding:16px 20px"><p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;line-height:1.5;color:#e8e6df;overflow-wrap:anywhere">$ git --version</p></div>
 </div>
-<div style="display:flex;gap:32px;align-items:center">
-<p style="width:280px;font-size:32px;font-weight:600;color:#c7cbd6">Linux</p>
-<div style="background:#1f222b;border:1px solid #2a2e3a;border-radius:12px;padding:24px 32px;flex:1"><p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:28px;color:#5fd68f">$ sudo apt install git</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:14px;background:#1f222b;border:1px solid #2a2e3a;border-radius:16px;padding:32px">
+<h3 style="font-size:32px;font-weight:600;color:#f5f4f0">Linux</h3>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;letter-spacing:0.08em;color:#7f8596">INSTALL &mdash; DEBIAN / UBUNTU</p>
+<div style="background:#14161c;border:1px solid #2a2e3a;border-radius:10px;padding:16px 20px"><p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;line-height:1.5;color:#5fd68f;overflow-wrap:anywhere">sudo apt update &amp;&amp; sudo apt install git</p></div>
+<p style="font-size:22px;color:#a6abba">Fedora: <b style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-weight:400;color:#c7cbd6">sudo dnf install git</b> &middot; Arch: <b style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-weight:400;color:#c7cbd6">sudo pacman -S git</b></p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;letter-spacing:0.08em;color:#7f8596">VERIFY</p>
+<div style="background:#14161c;border:1px solid #2a2e3a;border-radius:10px;padding:16px 20px"><p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;line-height:1.5;color:#e8e6df;overflow-wrap:anywhere">$ git --version</p></div>
 </div>
 </div>
-<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-workshop &middot; setup guide</p>
-<p style="position:absolute;right:128px;bottom:64px;font-size:24px;color:#a6abba">Step 1 of 8</p>
+<p style="font-size:24px;color:#a6abba">Set your identity once, then clone the repo:</p>
+<div style="background:#1f222b;border:1px solid #2a2e3a;border-radius:12px;padding:16px 24px;display:flex;flex-direction:column;gap:4px">
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:20px;line-height:1.35;color:#5fd68f">$ git config --global user.name "Your Name"</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:20px;line-height:1.35;color:#5fd68f">$ git config --global user.email "you@example.com"</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:20px;line-height:1.35;color:#5fd68f">$ git clone https://github.com/mohamedadaly/agents-workshop.git</p>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-tutorial &middot; setup guide</p>
+<p style="position:absolute;right:128px;bottom:64px;font-size:24px;color:#a6abba">1 of 8</p>
 </section>
 </div>
 <div class="slide-stage" data-index="4">
-<section id="clone" data-transition="fade" style="display:flex; flex-direction:column; gap:56px; padding:128px 128px 160px; background:#14161c">
-  <div style="display:flex; flex-direction:column; gap:16px">
-    <p style="font-family:monospace; font-size:28px; color:#f2b544">STEP 2</p>
-    <h2 style="font-family:sans-serif; font-size:72px; font-weight:700; color:#f5f4f0">Clone the Repository</h2>
-  </div>
-  <div style="display:flex; flex-direction:column; gap:20px; padding:48px 56px; background:#1f222b; border:1px solid #2a2e3a; border-radius:16px">
-    <p style="font-family:monospace; font-size:34px; color:#5fd68f">$ git clone https://github.com/mohamedadaly/agents-workshop.git</p>
-    <p style="font-family:monospace; font-size:34px; color:#5fd68f">$ cd agents-workshop</p>
-  </div>
-  <p style="position:absolute; bottom:64px; left:128px; font-family:sans-serif; font-size:24px; color:#a6abba">agents-workshop · setup guide</p>
-  <p style="position:absolute; right:128px; bottom:64px; font-family:sans-serif; font-size:24px; color:#a6abba">Step 2 of 8</p>
+<section id="setup-vscode" data-transition="fade" style="background:#14161c;color:#e8e6df;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;justify-content:flex-start;gap:40px">
+<div style="display:flex;flex-direction:column;gap:16px">
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:28px;color:#f2b544">2 &middot; EDITOR</p>
+<h2 style="font-size:72px;font-weight:700;color:#f5f4f0">Install VS Code</h2>
+</div>
+<p style="font-size:27px;color:#a6abba">Optional but recommended &mdash; a terminal is enough to run everything. Pick your platform:</p>
+<div style="display:flex;gap:28px;flex:1">
+<div style="flex:1;display:flex;flex-direction:column;gap:14px;background:#1f222b;border:1px solid #2a2e3a;border-radius:16px;padding:32px">
+<h3 style="font-size:32px;font-weight:600;color:#f5f4f0">Windows</h3>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;letter-spacing:0.08em;color:#7f8596">INSTALL</p>
+<div style="background:#14161c;border:1px solid #2a2e3a;border-radius:10px;padding:16px 20px"><p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;line-height:1.5;color:#5fd68f;overflow-wrap:anywhere">winget install Microsoft.VisualStudioCode</p></div>
+<p style="font-size:22px;color:#a6abba">or run the installer from <b style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-weight:400;color:#c7cbd6">code.visualstudio.com</b></p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;letter-spacing:0.08em;color:#7f8596">VERIFY</p>
+<div style="background:#14161c;border:1px solid #2a2e3a;border-radius:10px;padding:16px 20px"><p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;line-height:1.5;color:#e8e6df;overflow-wrap:anywhere">$ code --version</p></div>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:14px;background:#1f222b;border:1px solid #2a2e3a;border-radius:16px;padding:32px">
+<h3 style="font-size:32px;font-weight:600;color:#f5f4f0">macOS</h3>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;letter-spacing:0.08em;color:#7f8596">INSTALL</p>
+<div style="background:#14161c;border:1px solid #2a2e3a;border-radius:10px;padding:16px 20px"><p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;line-height:1.5;color:#5fd68f;overflow-wrap:anywhere">brew install --cask visual-studio-code</p></div>
+<p style="font-size:22px;color:#a6abba">or drag the <b style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-weight:400;color:#c7cbd6">.app</b> from code.visualstudio.com</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;letter-spacing:0.08em;color:#7f8596">VERIFY</p>
+<div style="background:#14161c;border:1px solid #2a2e3a;border-radius:10px;padding:16px 20px"><p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;line-height:1.5;color:#e8e6df;overflow-wrap:anywhere">$ code --version</p></div>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:14px;background:#1f222b;border:1px solid #2a2e3a;border-radius:16px;padding:32px">
+<h3 style="font-size:32px;font-weight:600;color:#f5f4f0">Linux</h3>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;letter-spacing:0.08em;color:#7f8596">INSTALL</p>
+<div style="background:#14161c;border:1px solid #2a2e3a;border-radius:10px;padding:16px 20px"><p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;line-height:1.5;color:#5fd68f;overflow-wrap:anywhere">sudo snap install code --classic</p></div>
+<p style="font-size:22px;color:#a6abba">or install the <b style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-weight:400;color:#c7cbd6">.deb</b> / <b style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-weight:400;color:#c7cbd6">.rpm</b> from code.visualstudio.com</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;letter-spacing:0.08em;color:#7f8596">VERIFY</p>
+<div style="background:#14161c;border:1px solid #2a2e3a;border-radius:10px;padding:16px 20px"><p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;line-height:1.5;color:#e8e6df;overflow-wrap:anywhere">$ code --version</p></div>
+</div>
+</div>
+<p style="font-size:25px;color:#a6abba">Open the repo with <b style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-weight:400;color:#c7cbd6">code .</b> and accept the Python extension prompt &mdash; or run <b style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-weight:400;color:#c7cbd6">code --install-extension ms-python.python</b>.</p>
+<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-tutorial &middot; setup guide</p>
+<p style="position:absolute;right:128px;bottom:64px;font-size:24px;color:#a6abba">2 of 8</p>
 </section>
 </div>
 <div class="slide-stage" data-index="5">
-<section id="editor" data-transition="fade" style="background:#14161c;color:#e8e6df;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;justify-content:flex-start;gap:56px">
+<section id="setup-uv" data-transition="fade" style="background:#14161c;color:#e8e6df;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;justify-content:flex-start;gap:40px">
 <div style="display:flex;flex-direction:column;gap:16px">
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:28px;color:#f2b544">STEP 3</p>
-<h2 style="font-size:72px;font-weight:700;color:#f5f4f0">Install an Editor (or Skip It)</h2>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:28px;color:#f2b544">3 &middot; PACKAGE MANAGER</p>
+<h2 style="font-size:72px;font-weight:700;color:#f5f4f0">Install uv</h2>
 </div>
-<div style="display:flex;gap:40px;flex:1">
-<div style="flex:1;display:flex;flex-direction:column;gap:20px;background:#1f222b;border:1px solid #2a2e3a;border-radius:16px;padding:48px">
-<h3 style="font-size:36px;font-weight:600;color:#f5f4f0">VS Code (recommended)</h3>
-<p style="font-size:28px;color:#c7cbd6">Download from code.visualstudio.com</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:28px;color:#5fd68f">$ code .</p>
+<p style="font-size:27px;color:#a6abba">uv replaces pip, venv, and pip-tools. It also downloads the right Python version for the project.</p>
+<div style="display:flex;gap:28px;flex:1">
+<div style="flex:1;display:flex;flex-direction:column;gap:14px;background:#1f222b;border:1px solid #2a2e3a;border-radius:16px;padding:32px">
+<h3 style="font-size:32px;font-weight:600;color:#f5f4f0">Windows</h3>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;letter-spacing:0.08em;color:#7f8596">INSTALL &mdash; POWERSHELL</p>
+<div style="background:#14161c;border:1px solid #2a2e3a;border-radius:10px;padding:16px 20px"><p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;line-height:1.5;color:#5fd68f;overflow-wrap:anywhere">powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</p></div>
+<p style="font-size:22px;color:#a6abba">or with winget:</p>
+<div style="background:#14161c;border:1px solid #2a2e3a;border-radius:10px;padding:16px 20px"><p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;line-height:1.5;color:#e8e6df;overflow-wrap:anywhere">winget install --id=astral-sh.uv -e</p></div>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;letter-spacing:0.08em;color:#7f8596">VERIFY</p>
+<div style="background:#14161c;border:1px solid #2a2e3a;border-radius:10px;padding:16px 20px"><p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;line-height:1.5;color:#e8e6df;overflow-wrap:anywhere">$ uv --version</p></div>
 </div>
-<div style="flex:1;display:flex;flex-direction:column;gap:20px;background:#1f222b;border:1px solid #2a2e3a;border-radius:16px;padding:48px">
-<h3 style="font-size:36px;font-weight:600;color:#f5f4f0">Terminal only</h3>
-<p style="font-size:28px;color:#c7cbd6">No editor required &mdash; every step here runs from a terminal.</p>
+<div style="flex:1;display:flex;flex-direction:column;gap:14px;background:#1f222b;border:1px solid #2a2e3a;border-radius:16px;padding:32px">
+<h3 style="font-size:32px;font-weight:600;color:#f5f4f0">macOS</h3>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;letter-spacing:0.08em;color:#7f8596">INSTALL</p>
+<div style="background:#14161c;border:1px solid #2a2e3a;border-radius:10px;padding:16px 20px"><p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;line-height:1.5;color:#5fd68f;overflow-wrap:anywhere">curl -LsSf https://astral.sh/uv/install.sh | sh</p></div>
+<p style="font-size:22px;color:#a6abba">or with Homebrew:</p>
+<div style="background:#14161c;border:1px solid #2a2e3a;border-radius:10px;padding:16px 20px"><p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;line-height:1.5;color:#e8e6df;overflow-wrap:anywhere">brew install uv</p></div>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;letter-spacing:0.08em;color:#7f8596">VERIFY</p>
+<div style="background:#14161c;border:1px solid #2a2e3a;border-radius:10px;padding:16px 20px"><p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;line-height:1.5;color:#e8e6df;overflow-wrap:anywhere">$ uv --version</p></div>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:14px;background:#1f222b;border:1px solid #2a2e3a;border-radius:16px;padding:32px">
+<h3 style="font-size:32px;font-weight:600;color:#f5f4f0">Linux</h3>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;letter-spacing:0.08em;color:#7f8596">INSTALL</p>
+<div style="background:#14161c;border:1px solid #2a2e3a;border-radius:10px;padding:16px 20px"><p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;line-height:1.5;color:#5fd68f;overflow-wrap:anywhere">curl -LsSf https://astral.sh/uv/install.sh | sh</p></div>
+<p style="font-size:22px;color:#a6abba">or with pipx:</p>
+<div style="background:#14161c;border:1px solid #2a2e3a;border-radius:10px;padding:16px 20px"><p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;line-height:1.5;color:#e8e6df;overflow-wrap:anywhere">pipx install uv</p></div>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;letter-spacing:0.08em;color:#7f8596">VERIFY</p>
+<div style="background:#14161c;border:1px solid #2a2e3a;border-radius:10px;padding:16px 20px"><p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;line-height:1.5;color:#e8e6df;overflow-wrap:anywhere">$ uv --version</p></div>
 </div>
 </div>
-<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-workshop &middot; setup guide</p>
-<p style="position:absolute;right:128px;bottom:64px;font-size:24px;color:#a6abba">Step 3 of 8</p>
+<p style="font-size:25px;color:#a6abba">Installs land in <b style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-weight:400;color:#c7cbd6">%USERPROFILE%\.local\bin</b> (Windows) or <b style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-weight:400;color:#c7cbd6">~/.local/bin</b> (macOS/Linux). <b style="color:#c7cbd6">Restart the terminal</b> afterward so PATH picks it up.</p>
+<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-tutorial &middot; setup guide</p>
+<p style="position:absolute;right:128px;bottom:64px;font-size:24px;color:#a6abba">3 of 8</p>
 </section>
 </div>
 <div class="slide-stage" data-index="6">
-<section id="ollama" data-transition="fade" style="background:#14161c;color:#e8e6df;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;justify-content:flex-start;gap:56px">
+<section id="setup-ollama" data-transition="fade" style="background:#14161c;color:#e8e6df;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;justify-content:flex-start;gap:40px">
 <div style="display:flex;flex-direction:column;gap:16px">
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:28px;color:#f2b544">STEP 4</p>
-<h2 style="font-size:72px;font-weight:700;color:#f5f4f0">Install Ollama &amp; Pull a Model</h2>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:28px;color:#f2b544">4 &middot; MODEL RUNTIME</p>
+<h2 style="font-size:72px;font-weight:700;color:#f5f4f0">Install Ollama</h2>
 </div>
-<div style="display:flex;flex-direction:column;gap:24px">
-<div style="display:flex;gap:32px;align-items:center">
-<p style="width:340px;font-size:30px;font-weight:600;color:#c7cbd6">Download</p>
-<div style="background:#1f222b;border:1px solid #2a2e3a;border-radius:12px;padding:24px 32px;flex:1"><p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:28px;color:#e8e6df">ollama.com/download</p></div>
+<p style="font-size:27px;color:#a6abba">Ollama runs the model locally and exposes it on <b style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-weight:400;color:#c7cbd6">http://127.0.0.1:11434</b>. The desktop app starts the server for you.</p>
+<div style="display:flex;gap:28px;flex:1">
+<div style="flex:1;display:flex;flex-direction:column;gap:14px;background:#1f222b;border:1px solid #2a2e3a;border-radius:16px;padding:32px">
+<h3 style="font-size:32px;font-weight:600;color:#f5f4f0">Windows</h3>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;letter-spacing:0.08em;color:#7f8596">INSTALL</p>
+<div style="background:#14161c;border:1px solid #2a2e3a;border-radius:10px;padding:16px 20px"><p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;line-height:1.5;color:#5fd68f;overflow-wrap:anywhere">winget install Ollama.Ollama</p></div>
+<p style="font-size:22px;color:#a6abba">or download <b style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-weight:400;color:#c7cbd6">OllamaSetup.exe</b> from ollama.com/download/windows</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;letter-spacing:0.08em;color:#7f8596">VERIFY</p>
+<div style="background:#14161c;border:1px solid #2a2e3a;border-radius:10px;padding:16px 20px"><p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;line-height:1.5;color:#e8e6df;overflow-wrap:anywhere">$ ollama --version</p></div>
 </div>
-<div style="display:flex;gap:32px;align-items:center">
-<p style="width:340px;font-size:30px;font-weight:600;color:#c7cbd6">Pull the model</p>
-<div style="background:#1f222b;border:1px solid #2a2e3a;border-radius:12px;padding:24px 32px;flex:1"><p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:28px;color:#5fd68f">$ ollama pull qwen3.5:4b-mlx</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:14px;background:#1f222b;border:1px solid #2a2e3a;border-radius:16px;padding:32px">
+<h3 style="font-size:32px;font-weight:600;color:#f5f4f0">macOS</h3>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;letter-spacing:0.08em;color:#7f8596">INSTALL</p>
+<div style="background:#14161c;border:1px solid #2a2e3a;border-radius:10px;padding:16px 20px"><p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;line-height:1.5;color:#5fd68f;overflow-wrap:anywhere">brew install ollama</p></div>
+<p style="font-size:22px;color:#a6abba">or download the app from ollama.com/download/mac</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;letter-spacing:0.08em;color:#7f8596">START (BREW ONLY)</p>
+<div style="background:#14161c;border:1px solid #2a2e3a;border-radius:10px;padding:16px 20px"><p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;line-height:1.5;color:#e8e6df;overflow-wrap:anywhere">$ brew services start ollama</p></div>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;letter-spacing:0.08em;color:#7f8596">VERIFY</p>
+<div style="background:#14161c;border:1px solid #2a2e3a;border-radius:10px;padding:16px 20px"><p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;line-height:1.5;color:#e8e6df;overflow-wrap:anywhere">$ ollama --version</p></div>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:14px;background:#1f222b;border:1px solid #2a2e3a;border-radius:16px;padding:32px">
+<h3 style="font-size:32px;font-weight:600;color:#f5f4f0">Linux</h3>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;letter-spacing:0.08em;color:#7f8596">INSTALL</p>
+<div style="background:#14161c;border:1px solid #2a2e3a;border-radius:10px;padding:16px 20px"><p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;line-height:1.5;color:#5fd68f;overflow-wrap:anywhere">curl -fsSL https://ollama.com/install.sh | sh</p></div>
+<p style="font-size:22px;color:#a6abba">Starts a systemd service automatically. No desktop app needed.</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;letter-spacing:0.08em;color:#7f8596">VERIFY</p>
+<div style="background:#14161c;border:1px solid #2a2e3a;border-radius:10px;padding:16px 20px"><p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;line-height:1.5;color:#e8e6df;overflow-wrap:anywhere">$ ollama --version</p></div>
 </div>
 </div>
-<p style="font-size:30px;color:#a6abba">Make sure Ollama is running &mdash; it starts automatically after install, or run <b style="color:#c7cbd6;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">ollama serve</b>.</p>
-<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-workshop &middot; setup guide</p>
-<p style="position:absolute;right:128px;bottom:64px;font-size:24px;color:#a6abba">Step 4 of 8</p>
+<p style="font-size:25px;color:#a6abba">No service? Run <b style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-weight:400;color:#c7cbd6">ollama serve</b>, then open <b style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-weight:400;color:#c7cbd6">http://127.0.0.1:11434</b>.</p>
+<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-tutorial &middot; setup guide</p>
+<p style="position:absolute;right:128px;bottom:64px;font-size:24px;color:#a6abba">4 of 8</p>
 </section>
 </div>
 <div class="slide-stage" data-index="7">
-<section id="uv" data-transition="fade" style="background:#14161c;color:#e8e6df;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;justify-content:flex-start;gap:56px">
+<section id="setup-model" data-transition="fade" style="background:#14161c;color:#e8e6df;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;justify-content:flex-start;gap:48px">
 <div style="display:flex;flex-direction:column;gap:16px">
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:28px;color:#f2b544">STEP 5</p>
-<h2 style="font-size:72px;font-weight:700;color:#f5f4f0">Install uv</h2>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:28px;color:#f2b544">5 &middot; THE MODEL</p>
+<h2 style="font-size:72px;font-weight:700;color:#f5f4f0">Download qwen3.5:4b</h2>
 </div>
-<div style="background:#1f222b;border:1px solid #2a2e3a;border-radius:16px;padding:48px 56px;display:flex;flex-direction:column;gap:20px">
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:32px;color:#5fd68f">$ curl -LsSf https://astral.sh/uv/install.sh | sh</p>
+<div style="background:#1f222b;border:1px solid #2a2e3a;border-radius:16px;padding:44px 56px;display:flex;flex-direction:column;gap:14px">
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:26px;color:#a6abba">Same command on every OS &mdash; Ollama picks the right backend:</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:44px;color:#5fd68f">$ ollama pull qwen3.5:4b</p>
 </div>
-<p style="font-size:30px;color:#a6abba">Windows: see docs.astral.sh/uv/getting-started/installation</p>
-<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-workshop &middot; setup guide</p>
-<p style="position:absolute;right:128px;bottom:64px;font-size:24px;color:#a6abba">Step 5 of 8</p>
+<div style="display:flex;gap:28px">
+<div style="flex:1;display:flex;flex-direction:column;gap:14px;background:#1f222b;border:1px solid #2a2e3a;border-radius:16px;padding:32px">
+<h3 style="font-size:30px;font-weight:600;color:#f5f4f0">What you get</h3>
+<p style="font-size:25px;color:#c7cbd6">4.2B parameters, Q4_K_M quantization, about <b style="color:#e8e6df">3.1 GB</b> on disk. Handles tools, thinking, and vision.</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:14px;background:#1f222b;border:1px solid #2a2e3a;border-radius:16px;padding:32px">
+<h3 style="font-size:30px;font-weight:600;color:#f5f4f0">Which tag?</h3>
+<p style="font-size:25px;color:#c7cbd6"><b style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-weight:400;color:#5fd68f">qwen3.5:4b</b> on Windows and Linux. <span style="white-space:nowrap">The <b style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-weight:400;color:#f2b544">-mlx</b> variant</span> is Apple Silicon only.</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:14px;background:#1f222b;border:1px solid #2a2e3a;border-radius:16px;padding:32px">
+<h3 style="font-size:30px;font-weight:600;color:#f5f4f0">Smoke test</h3>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:20px;color:#5fd68f;overflow-wrap:anywhere">$ ollama list</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:20px;color:#5fd68f;overflow-wrap:anywhere">$ ollama run qwen3.5:4b "Say hello"</p>
+</div>
+</div>
+<p style="font-size:25px;color:#a6abba">No Ollama config needed: the app requests a 16k window itself with <b style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-weight:400;color:#c7cbd6">num_ctx=16384</b>. Expect CPU-only inference until a supported GPU is enabled.</p>
+<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-tutorial &middot; setup guide</p>
+<p style="position:absolute;right:128px;bottom:64px;font-size:24px;color:#a6abba">5 of 8</p>
 </section>
 </div>
 <div class="slide-stage" data-index="8">
-<section id="deps" data-transition="fade" style="display:flex; flex-direction:column; gap:56px; padding:128px 128px 160px; background:#14161c">
-  <div style="display:flex; flex-direction:column; gap:16px">
-    <p style="font-family:monospace; font-size:28px; color:#f2b544">STEP 6</p>
-    <h2 style="font-family:sans-serif; font-size:72px; font-weight:700; color:#f5f4f0">Install Project Dependencies</h2>
-  </div>
-  <div style="display:flex; flex-direction:column; gap:20px; padding:48px 56px; background:#1f222b; border:1px solid #2a2e3a; border-radius:16px">
-    <p style="font-family:monospace; font-size:34px; color:#5fd68f">$ uv sync</p>
-  </div>
-  <p style="font-family:sans-serif; font-size:30px; color:#a6abba">Reads <span style="color:#c7cbd6"><b>pyproject.toml</b></span> / <span style="color:#c7cbd6"><b>uv.lock</b></span> and creates a local <span style="color:#c7cbd6"><b>.venv</b></span> with everything installed:</p>
-  <div style="display:flex; flex-direction:row; flex-wrap:wrap; gap:16px">
-    <div style="display:flex; flex-direction:column; padding:14px 28px; background:#1f222b; border:1px solid #2a2e3a; border-radius:256px">
-      <p style="font-family:monospace; font-size:24px; color:#c7cbd6">streamlit</p>
-    </div>
-    <div style="display:flex; flex-direction:column; padding:14px 28px; background:#1f222b; border:1px solid #2a2e3a; border-radius:256px">
-      <p style="font-family:monospace; font-size:24px; color:#c7cbd6">gradio</p>
-    </div>
-    <div style="display:flex; flex-direction:column; padding:14px 28px; background:#1f222b; border:1px solid #2a2e3a; border-radius:256px">
-      <p style="font-family:monospace; font-size:24px; color:#c7cbd6">deepagents</p>
-    </div>
-    <div style="display:flex; flex-direction:column; padding:14px 28px; background:#1f222b; border:1px solid #2a2e3a; border-radius:256px">
-      <p style="font-family:monospace; font-size:24px; color:#c7cbd6">langchain-ollama</p>
-    </div>
-    <div style="display:flex; flex-direction:column; padding:14px 28px; background:#1f222b; border:1px solid #2a2e3a; border-radius:256px">
-      <p style="font-family:monospace; font-size:24px; color:#c7cbd6">langchain-community</p>
-    </div>
-    <div style="display:flex; flex-direction:column; padding:14px 28px; background:#1f222b; border:1px solid #2a2e3a; border-radius:256px">
-      <p style="font-family:monospace; font-size:24px; color:#c7cbd6">mlflow</p>
-    </div>
-    <div style="display:flex; flex-direction:column; padding:14px 28px; background:#1f222b; border:1px solid #2a2e3a; border-radius:256px">
-      <p style="font-family:monospace; font-size:24px; color:#c7cbd6">ddgs</p>
-    </div>
-  </div>
-  <p style="position:absolute; bottom:64px; left:128px; font-family:sans-serif; font-size:24px; color:#a6abba">agents-workshop · setup guide</p>
-  <p style="position:absolute; right:128px; bottom:64px; font-family:sans-serif; font-size:24px; color:#a6abba">Step 6 of 8</p>
+<section id="setup-verify" data-transition="fade" style="background:#14161c;color:#e8e6df;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;justify-content:flex-start;gap:26px">
+<div style="display:flex;flex-direction:column;gap:16px">
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:28px;color:#f2b544">6 &middot; VERIFY &amp; RUN</p>
+<h2 style="font-size:72px;font-weight:700;color:#f5f4f0">Verify the Toolchain</h2>
+</div>
+<table style="font-size:26px;color:#e8e6df;border-radius:16px">
+<tr style="background:#1f222b">
+<th style="padding:13px 24px;text-align:left;color:#f2b544;font-weight:600">Tool</th>
+<th style="padding:13px 24px;text-align:left;color:#f2b544;font-weight:600">Command</th>
+<th style="padding:13px 24px;text-align:left;color:#f2b544;font-weight:600">You should see</th>
+</tr>
+<tr style="background:#181b22">
+<td style="padding:11px 24px;color:#c7cbd6">Git</td>
+<td style="padding:11px 24px;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:23px;color:#5fd68f">git --version</td>
+<td style="padding:11px 24px;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:23px">git version 2.x</td>
+</tr>
+<tr style="background:#1f222b">
+<td style="padding:11px 24px;color:#c7cbd6">VS Code</td>
+<td style="padding:11px 24px;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:23px;color:#5fd68f">code --version</td>
+<td style="padding:11px 24px;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:23px">1.x</td>
+</tr>
+<tr style="background:#181b22">
+<td style="padding:11px 24px;color:#c7cbd6">uv</td>
+<td style="padding:11px 24px;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:23px;color:#5fd68f">uv --version</td>
+<td style="padding:11px 24px;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:23px">uv 0.x</td>
+</tr>
+<tr style="background:#1f222b">
+<td style="padding:11px 24px;color:#c7cbd6">Ollama</td>
+<td style="padding:11px 24px;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:23px;color:#5fd68f">ollama --version</td>
+<td style="padding:11px 24px;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:23px">ollama version 0.x</td>
+</tr>
+<tr style="background:#181b22">
+<td style="padding:11px 24px;color:#c7cbd6">Model</td>
+<td style="padding:11px 24px;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:23px;color:#5fd68f">ollama list</td>
+<td style="padding:11px 24px;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:23px">qwen3.5:4b</td>
+</tr>
+</table>
+<div style="background:#1f222b;border:1px solid #2a2e3a;border-radius:16px;padding:20px 32px;display:flex;flex-direction:column;gap:8px">
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:26px;color:#5fd68f">$ cd agents-workshop</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:26px;color:#5fd68f">$ uv sync</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:26px;color:#5fd68f">$ uv run streamlit run 01_deep_agent.py</p>
+</div>
+<p style="font-size:25px;color:#a6abba">Streamlit opens at <b style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-weight:400;color:#c7cbd6">http://localhost:8501</b>. Pick the model, confirm <b style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-weight:400;color:#c7cbd6">data/Chinook.db</b>, then click <b style="color:#c7cbd6">Connect</b>.</p>
+<p style="font-size:23px;color:#a6abba">Other apps: <b style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-weight:400;color:#c7cbd6">02_deep_agent_detail.py</b> and <b style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-weight:400;color:#c7cbd6">03_rag_agent.py</b> &mdash; same run command.</p>
+<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-tutorial &middot; setup guide</p>
+<p style="position:absolute;right:128px;bottom:64px;font-size:24px;color:#a6abba">6 of 8</p>
 </section>
 </div>
 <div class="slide-stage" data-index="9">
-<section id="run" data-transition="fade" style="background:#14161c;color:#e8e6df;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;justify-content:flex-start;gap:48px">
-<div style="display:flex;flex-direction:column;gap:16px">
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:28px;color:#f2b544">STEP 7</p>
-<h2 style="font-size:72px;font-weight:700;color:#f5f4f0">Run the App</h2>
-</div>
-<div style="display:flex;flex-direction:column;gap:20px">
-<div style="background:#1f222b;border:1px solid #2a2e3a;border-radius:16px;padding:40px 48px;display:flex;flex-direction:column;gap:14px">
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:26px;color:#a6abba">Streamlit</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:30px;color:#5fd68f">$ uv run streamlit run 01_deep_agent_streamlit.py</p>
-</div>
-<div style="background:#1f222b;border:1px solid #2a2e3a;border-radius:16px;padding:40px 48px;display:flex;flex-direction:column;gap:14px">
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:26px;color:#a6abba">Gradio</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:30px;color:#5fd68f">$ uv run python 01_deep_agent_gradio.py</p>
-</div>
-</div>
-<p style="font-size:28px;color:#a6abba">Same agent, two UIs &mdash; either opens in your browser. Pick a model, confirm the database URI (defaults to <b style="color:#c7cbd6">data/Chinook.db</b>), then click <b style="color:#c7cbd6">Connect</b> before chatting.</p>
-<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-workshop &middot; setup guide</p>
-<p style="position:absolute;right:128px;bottom:64px;font-size:24px;color:#a6abba">Step 7 of 8</p>
-</section>
-</div>
-<div class="slide-stage" data-index="10">
 <section id="traces" data-transition="fade" style="background:#14161c;color:#e8e6df;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;justify-content:flex-start;gap:56px">
 <div style="display:flex;flex-direction:column;gap:16px">
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:28px;color:#f2b544">STEP 8 &middot; OPTIONAL</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:28px;color:#f2b544">7 &middot; OBSERVABILITY</p>
 <h2 style="font-size:72px;font-weight:700;color:#f5f4f0">View MLflow Traces</h2>
 </div>
 <p style="font-size:30px;color:#a6abba">Every question you ask is traced automatically. In a separate terminal:</p>
@@ -279,8 +353,40 @@ html,body{height:100%;background:#05060a;overflow:hidden;}
 <p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:30px;color:#5fd68f">$ uv run mlflow ui --backend-store-uri sqlite:///data/mlflow.db</p>
 </div>
 <p style="font-size:30px;color:#a6abba">Then open the URL it prints &mdash; typically <b style="color:#c7cbd6;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">http://localhost:5000</b></p>
-<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-workshop &middot; setup guide</p>
-<p style="position:absolute;right:128px;bottom:64px;font-size:24px;color:#a6abba">Step 8 of 8</p>
+<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-tutorial &middot; setup guide</p>
+<p style="position:absolute;right:128px;bottom:64px;font-size:24px;color:#a6abba">7 of 8</p>
+</section>
+</div>
+<div class="slide-stage" data-index="10">
+<section id="setup-troubleshooting" data-transition="fade" style="background:#14161c;color:#e8e6df;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;justify-content:flex-start;gap:40px">
+<div style="display:flex;flex-direction:column;gap:16px">
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:28px;color:#f2b544">8 &middot; TROUBLESHOOTING</p>
+<h2 style="font-size:72px;font-weight:700;color:#f5f4f0">When It Doesn&rsquo;t Work</h2>
+</div>
+<div style="display:flex;gap:28px;flex:1">
+<div style="flex:1;display:flex;flex-direction:column;gap:18px">
+<div style="flex:1;display:flex;flex-direction:column;gap:16px;background:#1f222b;border:1px solid #2a2e3a;border-radius:16px;padding:36px">
+<h3 style="font-size:30px;font-weight:600;color:#5fd68f">uv: command not found</h3>
+<p style="font-size:25px;color:#c7cbd6">Restart the terminal first. If it persists, add <b style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-weight:400;color:#e8e6df">%USERPROFILE%\.local\bin</b> (Windows) or <b style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-weight:400;color:#e8e6df">~/.local/bin</b> (macOS/Linux) to PATH.</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:16px;background:#1f222b;border:1px solid #2a2e3a;border-radius:16px;padding:36px">
+<h3 style="font-size:30px;font-weight:600;color:#5fd68f">Ollama isn&rsquo;t responding</h3>
+<p style="font-size:25px;color:#c7cbd6">Run <b style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-weight:400;color:#e8e6df">ollama serve</b> and open <b style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-weight:400;color:#e8e6df">http://127.0.0.1:11434</b>. If the port is busy, quit the stale Ollama process first.</p>
+</div>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:18px">
+<div style="flex:1;display:flex;flex-direction:column;gap:16px;background:#1f222b;border:1px solid #2a2e3a;border-radius:16px;padding:36px">
+<h3 style="font-size:30px;font-weight:600;color:#5fd68f">Inference is slow / CPU only</h3>
+<p style="font-size:25px;color:#c7cbd6">Check <b style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-weight:400;color:#e8e6df">/api/ps</b>: <b style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-weight:400;color:#e8e6df">size_vram</b> should exceed 0. On Windows Intel iGPUs set <b style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-weight:400;color:#e8e6df">OLLAMA_IGPU_ENABLE=1</b> before starting Ollama.</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:16px;background:#1f222b;border:1px solid #2a2e3a;border-radius:16px;padding:36px">
+<h3 style="font-size:30px;font-weight:600;color:#5fd68f">Wrong model tag</h3>
+<p style="font-size:25px;color:#c7cbd6"><b style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-weight:400;color:#f2b544">qwen3.5:4b-mlx</b> is Apple Silicon only. On Windows and Linux pull <b style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-weight:400;color:#e8e6df">qwen3.5:4b</b> &mdash; the app default already matches.</p>
+</div>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-tutorial &middot; setup guide</p>
+<p style="position:absolute;right:128px;bottom:64px;font-size:24px;color:#a6abba">8 of 8</p>
 </section>
 </div>
 <div class="slide-stage" data-index="11">
@@ -299,7 +405,7 @@ html,body{height:100%;background:#05060a;overflow:hidden;}
 <p style="font-size:32px;color:#a6abba">&rarr;</p>
 <div style="border:1px solid #f2b544;border-radius:16px;padding:24px 36px;background:#14161c"><p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:28px;color:#f2b544">Agent</p></div>
 </div>
-<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-workshop &middot; code walkthrough</p>
+<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-tutorial &middot; code walkthrough</p>
 </section>
 </div>
 <div class="slide-stage" data-index="12">
@@ -314,10 +420,11 @@ html,body{height:100%;background:#05060a;overflow:hidden;}
 <p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:30px;color:#e8e6df">&nbsp;&nbsp;&nbsp;&nbsp;base_url=base_url,</p>
 <p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:30px;color:#5fd68f">&nbsp;&nbsp;&nbsp;&nbsp;validate_model_on_init=True,</p>
 <p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:30px;color:#5fd68f">&nbsp;&nbsp;&nbsp;&nbsp;temperature=0,</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:30px;color:#5fd68f">&nbsp;&nbsp;&nbsp;&nbsp;num_ctx=16384,</p>
 <p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:30px;color:#e8e6df">)</p>
 </div>
-<p style="font-size:30px;color:#a6abba">Picked in the sidebar at connect time. <b style="color:#c7cbd6">temperature=0</b> keeps SQL generation deterministic; <b style="color:#c7cbd6">validate_model_on_init</b> fails fast if the model isn&rsquo;t pulled yet.</p>
-<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-workshop &middot; code walkthrough</p>
+<p style="font-size:30px;color:#a6abba">Picked in the sidebar at connect time. <b style="color:#c7cbd6">temperature=0</b> keeps SQL generation deterministic; <b style="color:#c7cbd6">validate_model_on_init</b> fails fast if the model isn&rsquo;t pulled yet. <b style="color:#c7cbd6">num_ctx</b> raises Ollama&rsquo;s 4k default to 16k so tool results don&rsquo;t evict the conversation.</p>
+<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-tutorial &middot; code walkthrough</p>
 <p style="position:absolute;right:128px;bottom:64px;font-size:24px;color:#a6abba">1 of 6</p>
 </section>
 </div>
@@ -342,7 +449,7 @@ html,body{height:100%;background:#05060a;overflow:hidden;}
 <div style="border:1px solid #f2b544;border-radius:999px;padding:14px 24px;background:#1f222b"><p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:22px;color:#f2b544">duckduckgo_search</p></div>
 </div>
 </div>
-<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-workshop &middot; code walkthrough</p>
+<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-tutorial &middot; code walkthrough</p>
 <p style="position:absolute;right:128px;bottom:64px;font-size:24px;color:#a6abba">2 of 6</p>
 </section>
 </div>
@@ -373,7 +480,7 @@ html,body{height:100%;background:#05060a;overflow:hidden;}
 <p style="font-size:26px;color:#c7cbd6">Use the agent&rsquo;s built-in todo list before a multi-step question.</p>
 </div>
 </div>
-<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-workshop &middot; code walkthrough</p>
+<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-tutorial &middot; code walkthrough</p>
 <p style="position:absolute;right:128px;bottom:64px;font-size:24px;color:#a6abba">3 of 6</p>
 </section>
 </div>
@@ -392,7 +499,7 @@ html,body{height:100%;background:#05060a;overflow:hidden;}
 <p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:24px;color:#e8e6df;line-height:1.4">Use <b style="color:#f2b544">duckduckgo_search</b> only for questions that need outside/current information the database can&rsquo;t answer. Prefer the SQL tools whenever the question is about the data itself.</p>
 <p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:24px;color:#e8e6df;line-height:1.4">Answer in plain language. Do not describe the database schema or the steps you took.</p>
 </div>
-<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-workshop &middot; code walkthrough</p>
+<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-tutorial &middot; code walkthrough</p>
 <p style="position:absolute;right:128px;bottom:64px;font-size:24px;color:#a6abba">4 of 6</p>
 </section>
 </div>
@@ -409,7 +516,7 @@ html,body{height:100%;background:#05060a;overflow:hidden;}
 <p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:28px;color:#e8e6df">agent.invoke({"messages": [...]}, config=run_config)</p>
 </div>
 <p style="font-size:30px;color:#a6abba">Same <b style="color:#c7cbd6;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">thread_id</b> on every turn &mdash; the checkpointer replays the full message history, so the agent remembers earlier questions in the conversation.</p>
-<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-workshop &middot; code walkthrough</p>
+<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-tutorial &middot; code walkthrough</p>
 <p style="position:absolute;right:128px;bottom:64px;font-size:24px;color:#a6abba">5 of 6</p>
 </section>
 </div>
@@ -428,7 +535,7 @@ html,body{height:100%;background:#05060a;overflow:hidden;}
 <p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:30px;color:#e8e6df">)</p>
 </div>
 <p style="font-size:30px;color:#a6abba"><b style="color:#c7cbd6;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">create_deep_agent</b> wraps all four pieces in a LangGraph ReAct loop, with planning and a virtual file system built in &mdash; this agent only ever reaches for the four SQL tools above.</p>
-<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-workshop &middot; code walkthrough</p>
+<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-tutorial &middot; code walkthrough</p>
 <p style="position:absolute;right:128px;bottom:64px;font-size:24px;color:#a6abba">6 of 6</p>
 </section>
 </div>
@@ -446,7 +553,7 @@ html,body{height:100%;background:#05060a;overflow:hidden;}
 <p style="font-size:32px;color:#a6abba">&rarr;</p>
 <div style="border:1px solid #f2b544;border-radius:16px;padding:24px 36px;background:#14161c"><p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:28px;color:#f2b544">Answer</p></div>
 </div>
-<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-workshop &middot; the ReAct pattern</p>
+<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-tutorial &middot; the ReAct pattern</p>
 </section>
 </div>
 <div class="slide-stage" data-index="19">
@@ -467,7 +574,7 @@ html,body{height:100%;background:#05060a;overflow:hidden;}
 </div>
 </div>
 <p style="font-size:30px;color:#a6abba"><b style="color:#c7cbd6">ReAct</b> (Yao et al., 2022) interleaves both: reasoning steers which action to take next, and each action&rsquo;s result corrects the reasoning.</p>
-<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-workshop &middot; the ReAct pattern</p>
+<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-tutorial &middot; the ReAct pattern</p>
 <p style="position:absolute;right:128px;bottom:64px;font-size:24px;color:#a6abba">1 of 4</p>
 </section>
 </div>
@@ -504,7 +611,7 @@ html,body{height:100%;background:#05060a;overflow:hidden;}
 <p style="font-size:24px;color:#c7cbd6;text-align:center">Replies with no more calls.</p>
 </div>
 </div>
-<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-workshop &middot; the ReAct pattern</p>
+<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-tutorial &middot; the ReAct pattern</p>
 <p style="position:absolute;right:128px;bottom:64px;font-size:24px;color:#a6abba">2 of 4</p>
 </section>
 </div>
@@ -541,7 +648,7 @@ html,body{height:100%;background:#05060a;overflow:hidden;}
 </tr>
 </table>
 <p style="font-size:28px;color:#a6abba">Every row above is exactly what the <b style="color:#c7cbd6">Agent trajectory</b> expander in the app shows you, turn by turn.</p>
-<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-workshop &middot; the ReAct pattern</p>
+<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-tutorial &middot; the ReAct pattern</p>
 <p style="position:absolute;right:128px;bottom:64px;font-size:24px;color:#a6abba">3 of 4</p>
 </section>
 </div>
@@ -571,7 +678,7 @@ html,body{height:100%;background:#05060a;overflow:hidden;}
 <p style="font-size:26px;color:#c7cbd6">Deep agents layer planning and sub-agents on top of this same Thought &rarr; Action &rarr; Observation core.</p>
 </div>
 </div>
-<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-workshop &middot; the ReAct pattern</p>
+<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-tutorial &middot; the ReAct pattern</p>
 <p style="position:absolute;right:128px;bottom:64px;font-size:24px;color:#a6abba">4 of 4</p>
 </section>
 </div>

@@ -29,387 +29,591 @@ html,body{height:100%;background:#05060a;overflow:hidden;}
 <div class="viewport" id="viewport">
 <div class="slide-stage active" data-index="0">
 <section id="code02-overview" data-transition="fade" style="display:flex; flex-direction:column; gap:40px; align-items:start; justify-content:center; padding:128px; background:#0d0f13">
-  <p style="font-family:monospace; font-size:28px; color:#f2b544">// 02 · EXPLICIT IMPLEMENTATION</p>
-  <h1 style="font-family:sans-serif; font-size:104px; font-weight:700; line-height:1.1; color:#f5f4f0">Smart Agent, in Details</h1>
-  <p style="font-family:sans-serif; font-size:36px; color:#c7cbd6"><span style="color:#e8e6df"><b>02_deep_agent_detail</b></span> rebuilds <span style="color:#e8e6df"><b>build_agent()</b></span> in plain Python — no <span style="color:#e8e6df"><b>deepagents</b></span>, no LangGraph checkpointer.</p>
+  <p style="font-family:monospace; font-size:28px; color:#f2b544">// 02 &middot; EXPLICIT IMPLEMENTATION</p>
+  <h1 style="font-family:sans-serif; font-size:104px; font-weight:700; line-height:1.1; color:#f5f4f0">Deep Agent, in Details</h1>
+  <p style="font-family:sans-serif; font-size:36px; line-height:1.35; color:#c7cbd6; max-width:1560px"><b style="color:#e8e6df">02_deep_agent_detail.py</b> rebuilds <b style="color:#e8e6df">build_agent()</b> in plain Python &mdash; no <b style="color:#e8e6df">deepagents</b>, no LangGraph, no <b style="color:#e8e6df">SQLDatabaseToolkit</b>.</p>
   <div style="display:flex; flex-direction:row; gap:20px; align-items:center">
     <div style="display:flex; flex-direction:column; padding:24px 36px; background:#14161c; border:1px solid #2a2e3a; border-radius:16px">
       <p style="font-family:monospace; font-size:28px; color:#c7cbd6">Tools</p>
     </div>
-    <p style="font-family:sans-serif; font-size:32px; color:#a6abba">→</p>
+    <p style="font-family:sans-serif; font-size:32px; color:#a6abba">&rarr;</p>
     <div style="display:flex; flex-direction:column; padding:24px 36px; background:#14161c; border:1px solid #2a2e3a; border-radius:16px">
       <p style="font-family:monospace; font-size:28px; color:#c7cbd6">Memory</p>
     </div>
-    <p style="font-family:sans-serif; font-size:32px; color:#a6abba">→</p>
+    <p style="font-family:sans-serif; font-size:32px; color:#a6abba">&rarr;</p>
     <div style="display:flex; flex-direction:column; padding:24px 36px; background:#14161c; border:1px solid #2a2e3a; border-radius:16px">
       <p style="font-family:monospace; font-size:28px; color:#c7cbd6">DeepAgent</p>
     </div>
-    <p style="font-family:sans-serif; font-size:32px; color:#a6abba">→</p>
+    <p style="font-family:sans-serif; font-size:32px; color:#a6abba">&rarr;</p>
     <div style="display:flex; flex-direction:column; padding:24px 36px; background:#14161c; border:1px solid #f2b544; border-radius:16px">
       <p style="font-family:monospace; font-size:28px; color:#f2b544">Answer</p>
     </div>
   </div>
-  <p style="position:absolute; bottom:64px; left:128px; font-family:sans-serif; font-size:24px; color:#a6abba">agents-workshop · code walkthrough</p>
+  <p style="position:absolute; bottom:64px; left:128px; font-family:sans-serif; font-size:24px; color:#a6abba">agents-tutorial &middot; code walkthrough</p>
 </section>
 </div>
 <div class="slide-stage" data-index="1">
-<section id="code02-contents" data-transition="fade" style="background:#14161c;color:#e8e6df;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:64px">
+<section id="code02-contents" data-transition="fade" style="background:#14161c;color:#e8e6df;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;padding:112px 128px 152px;display:flex;flex-direction:column;justify-content:center;gap:40px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:48px">
 <div style="display:flex;flex-direction:column;gap:16px">
 <p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:28px;color:#f2b544">// CONTENTS</p>
 <h2 style="font-size:80px;font-weight:700;color:#f5f4f0">What We&rsquo;ll Cover</h2>
 </div>
+<p style="font-size:25px;color:#a6abba;max-width:560px;text-align:right">One runnable file. Every layer that <b style="color:#c7cbd6">create_deep_agent</b> hides, written out.</p>
+</div>
 <div style="display:flex;flex-direction:column;gap:0">
-<div style="display:flex;gap:48px;align-items:flex-start;padding:36px 0;border-top:1px solid #2a2e3a">
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:56px;color:#f2b544;width:140px">01</p>
-<div style="display:flex;flex-direction:column;gap:8px">
-<h3 style="font-size:34px;font-weight:600;color:#f5f4f0">Tools</h3>
-<p style="font-size:26px;color:#a6abba">SQLTools and ModelTools &mdash; plain functions, read end to end into a JSON schema.</p>
+<div style="display:flex;gap:44px;align-items:flex-start;padding:30px 0;border-top:1px solid #2a2e3a">
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:52px;color:#f2b544;width:130px">01</p>
+<div style="display:flex;flex-direction:column;gap:6px">
+<h3 style="font-size:32px;font-weight:600;color:#f5f4f0">Tools</h3>
+<p style="font-size:24px;color:#a6abba;max-width:1320px"><b style="color:#c7cbd6">SQLTools</b> and <b style="color:#c7cbd6">ModelTools</b> &mdash; five plain callables, read end to end into Ollama&rsquo;s JSON tool schema.</p>
 </div>
 </div>
-<div style="display:flex;gap:48px;align-items:flex-start;padding:36px 0;border-top:1px solid #2a2e3a">
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:56px;color:#5fd68f;width:140px">02</p>
-<div style="display:flex;flex-direction:column;gap:8px">
-<h3 style="font-size:34px;font-weight:600;color:#f5f4f0">Memory</h3>
-<p style="font-size:26px;color:#a6abba">InMemorySaver and its three methods &mdash; a plain dict, and how one thread_id carries a conversation.</p>
+<div style="display:flex;gap:44px;align-items:flex-start;padding:30px 0;border-top:1px solid #2a2e3a">
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:52px;color:#5fd68f;width:130px">02</p>
+<div style="display:flex;flex-direction:column;gap:6px">
+<h3 style="font-size:32px;font-weight:600;color:#f5f4f0">Memory</h3>
+<p style="font-size:24px;color:#a6abba;max-width:1320px"><b style="color:#c7cbd6">InMemorySaver</b> &mdash; a <b style="color:#c7cbd6">{thread_id: [messages]}</b> dict and the three methods that keep a conversation alive.</p>
 </div>
 </div>
-<div style="display:flex;gap:48px;align-items:flex-start;padding:36px 0;border-top:1px solid #2a2e3a">
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:56px;color:#c7cbd6;width:140px">03</p>
-<div style="display:flex;flex-direction:column;gap:8px">
-<h3 style="font-size:34px;font-weight:600;color:#f5f4f0">DeepAgent</h3>
-<p style="font-size:26px;color:#a6abba">init, get_state, and invoke &mdash; how the system prompt and tools reach the model, and the loop that drives Thought &rarr; Action &rarr; Observation.</p>
+<div style="display:flex;gap:44px;align-items:flex-start;padding:30px 0;border-top:1px solid #2a2e3a">
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:52px;color:#c7cbd6;width:130px">03</p>
+<div style="display:flex;flex-direction:column;gap:6px">
+<h3 style="font-size:32px;font-weight:600;color:#f5f4f0">DeepAgent</h3>
+<p style="font-size:24px;color:#a6abba;max-width:1320px"><b style="color:#c7cbd6">__init__</b>, message seeding, <b style="color:#c7cbd6">get_state()</b>, and the explicit ReAct loop inside <b style="color:#c7cbd6">invoke()</b>.</p>
 </div>
 </div>
-<div style="display:flex;gap:48px;align-items:flex-start;padding:36px 0;border-top:1px solid #2a2e3a;border-bottom:1px solid #2a2e3a">
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:56px;color:#f2b544;width:140px">04</p>
-<div style="display:flex;flex-direction:column;gap:8px">
-<h3 style="font-size:34px;font-weight:600;color:#f5f4f0">01 vs. 02</h3>
-<p style="font-size:26px;color:#a6abba">Framework vs. explicit, side by side.</p>
+<div style="display:flex;gap:44px;align-items:flex-start;padding:30px 0;border-top:1px solid #2a2e3a;border-bottom:1px solid #2a2e3a">
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:52px;color:#f2b544;width:130px">04</p>
+<div style="display:flex;flex-direction:column;gap:6px">
+<h3 style="font-size:32px;font-weight:600;color:#f5f4f0">Compare &amp; Debug</h3>
+<p style="font-size:24px;color:#a6abba;max-width:1320px">Framework vs. explicit, the failure modes you will actually hit, and a runnable recap.</p>
 </div>
 </div>
 </div>
+<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-tutorial &middot; code walkthrough</p>
+<p style="position:absolute;right:128px;bottom:64px;font-size:24px;color:#a6abba">02_deep_agent_detail.py</p>
 </section>
 </div>
 <div class="slide-stage" data-index="2">
-<section id="code02-tools" data-transition="fade" style="background:#14161c;color:#e8e6df;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;justify-content:flex-start;gap:40px">
-<div style="display:flex;flex-direction:column;gap:16px">
+<section id="code02-tools" data-transition="fade" style="background:#14161c;color:#e8e6df;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;padding:112px 128px 152px;display:flex;flex-direction:column;justify-content:center;gap:30px">
+<div style="display:flex;flex-direction:column;gap:14px">
 <p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:28px;color:#f2b544">01 &middot; TOOLS</p>
-<h2 style="font-size:72px;font-weight:700;color:#f5f4f0">Tools You Can Read</h2>
+<h2 style="font-size:68px;font-weight:700;color:#f5f4f0">Five Tools, No Toolkit</h2>
 </div>
-<div style="background:#1f222b;border:1px solid #2a2e3a;border-radius:16px;padding:40px 56px;display:flex;flex-direction:column;gap:10px">
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:28px;color:#e8e6df">tools = SQLTools(db=db, llm=llm).get_tools()</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:28px;color:#5fd68f">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+ [duckduckgo_search]</p>
+<div style="display:flex;gap:32px;flex:0 0 auto;min-height:0">
+<div style="width:47%;display:flex;flex-direction:column;gap:14px">
+<div style="background:#1f222b;border:1px solid #2a2e3a;border-radius:16px;padding:28px 34px;display:flex;flex-direction:column;gap:5px">
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:23px;color:#e8e6df">class SQLTools:</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:23px;color:#5fd68f">&nbsp;&nbsp;def __init__(self, db, llm): ...</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:23px;color:#e8e6df">&nbsp;&nbsp;def sql_db_list_tables(self): ...</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:23px;color:#e8e6df">&nbsp;&nbsp;def sql_db_schema(self, table_names): ...</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:23px;color:#e8e6df">&nbsp;&nbsp;def sql_db_query_checker(self, query): ...</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:23px;color:#e8e6df">&nbsp;&nbsp;def sql_db_query(self, query): ...</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:23px;color:#5fd68f">&nbsp;&nbsp;def get_tools(self):</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:23px;color:#5fd68f">&nbsp;&nbsp;&nbsp;&nbsp;return [four bound methods]</p>
 </div>
-<p style="font-size:28px;color:#a6abba">No <b style="color:#c7cbd6;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">SQLDatabaseToolkit</b>. Each tool is a plain function or bound method &mdash; <b style="color:#c7cbd6;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">ModelTools</b> reads its name, signature, and docstring to build the same JSON schema a <b style="color:#c7cbd6">BaseTool</b>&rsquo;s <b style="color:#c7cbd6;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">.args_schema</b> would have carried:</p>
-<div style="background:#1f222b;border:1px solid #2a2e3a;border-radius:16px;padding:32px 40px;display:flex;flex-direction:column;gap:6px">
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:21px;color:#a6abba">{"type": "function", "function": {</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:21px;color:#e8e6df">&nbsp;&nbsp;"name": <span style="color:#5fd68f">"sql_db_schema"</span>,</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:21px;color:#e8e6df">&nbsp;&nbsp;"parameters": {"properties": {"table_names": {"type": "string"}}}}}</p>
+<p style="font-size:23px;color:#a6abba"><b style="color:#c7cbd6">db</b> and <b style="color:#c7cbd6">llm</b> live once on <b style="color:#c7cbd6">self</b> &mdash; not once per closure. A bound method introspects exactly like a free function: <b style="color:#c7cbd6">self</b> is already filled in.</p>
 </div>
-<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-workshop &middot; code walkthrough</p>
-<p style="position:absolute;right:128px;bottom:64px;font-size:24px;color:#a6abba">1 of 16</p>
+<div style="width:53%;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;flex-direction:column;border:1px solid #2a2e3a;border-radius:16px;overflow:hidden">
+<div style="display:flex;background:#1f222b;padding:12px 22px;gap:22px">
+<p style="width:27%;font-size:20px;color:#f2b544;font-weight:600">Tool</p>
+<p style="width:31%;font-size:20px;color:#f2b544;font-weight:600">Returns</p>
+<p style="width:42%;font-size:20px;color:#f2b544;font-weight:600">Under the hood</p>
+</div>
+<div style="display:flex;background:#181b22;padding:12px 22px;gap:22px;border-top:1px solid #2a2e3a">
+<p style="width:27%;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;color:#5fd68f">sql_db_list_tables</p>
+<p style="width:31%;font-size:19px;color:#c7cbd6">table names</p>
+<p style="width:42%;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;color:#c7cbd6">get_usable_table_names()</p>
+</div>
+<div style="display:flex;background:#1f222b;padding:12px 22px;gap:22px;border-top:1px solid #2a2e3a">
+<p style="width:27%;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;color:#5fd68f">sql_db_schema</p>
+<p style="width:31%;font-size:19px;color:#c7cbd6">DDL + sample rows</p>
+<p style="width:42%;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;color:#c7cbd6">get_table_info_no_throw()</p>
+</div>
+<div style="display:flex;background:#181b22;padding:12px 22px;gap:22px;border-top:1px solid #2a2e3a">
+<p style="width:27%;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;color:#5fd68f">sql_db_query_checker</p>
+<p style="width:31%;font-size:19px;color:#c7cbd6">checked SQL</p>
+<p style="width:42%;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;color:#c7cbd6">second llm.invoke(), no tools</p>
+</div>
+<div style="display:flex;background:#1f222b;padding:12px 22px;gap:22px;border-top:1px solid #2a2e3a">
+<p style="width:27%;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;color:#5fd68f">sql_db_query</p>
+<p style="width:31%;font-size:19px;color:#c7cbd6">rows or error text</p>
+<p style="width:42%;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;color:#c7cbd6">db.run_no_throw()</p>
+</div>
+<div style="display:flex;background:#181b22;padding:12px 22px;gap:22px;border-top:1px solid #2a2e3a">
+<p style="width:27%;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;color:#f2b544">duckduckgo_search</p>
+<p style="width:31%;font-size:19px;color:#c7cbd6">web snippets</p>
+<p style="width:42%;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;color:#c7cbd6">DDGS().text(..., max_results=5)</p>
+</div>
+</div>
+<p style="font-size:21px;color:#a6abba">The SQL tools are bound methods; <b style="color:#c7cbd6">duckduckgo_search</b> is a module-level function because it needs no <b style="color:#c7cbd6">db</b> or <b style="color:#c7cbd6">llm</b>.</p>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:60px;font-size:23px;color:#a6abba">agents-tutorial &middot; code walkthrough</p>
+<p style="position:absolute;right:128px;bottom:60px;font-size:23px;color:#a6abba">1 of 12</p>
 </section>
 </div>
 <div class="slide-stage" data-index="3">
-<section id="code02-tools-sqltools-class" data-transition="fade" style="background:#14161c;color:#e8e6df;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;justify-content:flex-start;gap:40px">
-<div style="display:flex;flex-direction:column;gap:16px">
+<section id="code02-tools-deep" data-transition="fade" style="background:#14161c;color:#e8e6df;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;padding:112px 128px 152px;display:flex;flex-direction:column;justify-content:center;gap:30px">
+<div style="display:flex;flex-direction:column;gap:14px">
 <p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:28px;color:#f2b544">01 &middot; TOOLS</p>
-<h2 style="font-size:72px;font-weight:700;color:#f5f4f0">The SQLTools Class</h2>
+<h2 style="font-size:68px;font-weight:700;color:#f5f4f0">Two Tools Worth Reading</h2>
 </div>
-<div style="background:#1f222b;border:1px solid #2a2e3a;border-radius:16px;padding:40px 56px;display:flex;flex-direction:column;gap:6px">
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:25px;color:#e8e6df">class SQLTools:</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:25px;color:#5fd68f">&nbsp;&nbsp;&nbsp;&nbsp;def __init__(self, db, llm):</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:25px;color:#5fd68f">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;self.db = db</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:25px;color:#5fd68f">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;self.llm = llm</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:25px;color:#e8e6df">&nbsp;&nbsp;&nbsp;&nbsp;def sql_db_list_tables(self): ...</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:25px;color:#e8e6df">&nbsp;&nbsp;&nbsp;&nbsp;def sql_db_schema(self, table_names): ...</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:25px;color:#e8e6df">&nbsp;&nbsp;&nbsp;&nbsp;def sql_db_query_checker(self, query): ...</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:25px;color:#e8e6df">&nbsp;&nbsp;&nbsp;&nbsp;def sql_db_query(self, query): ...</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:25px;color:#5fd68f">&nbsp;&nbsp;&nbsp;&nbsp;def get_tools(self):</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:25px;color:#5fd68f">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return [self.sql_db_list_tables, self.sql_db_schema, ...]</p>
+<div style="display:flex;gap:28px;flex:0 0 auto;min-height:0">
+<div style="width:50%;display:flex;flex-direction:column;gap:12px">
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:24px;color:#5fd68f">sql_db_schema &mdash; the docstring is the API</p>
+<div style="background:#1f222b;border:1px solid #2a2e3a;border-radius:16px;padding:26px 30px;display:flex;flex-direction:column;gap:4px">
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:20px;color:#e8e6df">def sql_db_schema(self, table_names: str) -&gt; str:</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:20px;color:#5fd68f">&nbsp;&nbsp;"""Get CREATE TABLE + sample rows.</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:20px;color:#5fd68f">&nbsp;&nbsp;Args:</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:20px;color:#5fd68f">&nbsp;&nbsp;&nbsp;&nbsp;table_names: comma-separated list</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:20px;color:#5fd68f">&nbsp;&nbsp;"""</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:20px;color:#e8e6df">&nbsp;&nbsp;names = [n.strip() for n in table_names.split(",")]</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:20px;color:#e8e6df">&nbsp;&nbsp;return self.db.get_table_info_no_throw(names)</p>
 </div>
-<p style="font-size:27px;color:#a6abba"><b style="color:#c7cbd6;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">db</b>/<b style="color:#c7cbd6;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">llm</b> stored once on <b style="color:#c7cbd6;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">self</b>, instead of four separate closures each capturing their own copy. <b style="color:#c7cbd6;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">get_tools()</b> hands back the bound methods themselves &mdash; <b style="color:#c7cbd6;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">ModelTools</b> reads a bound method exactly like a free function, since <b style="color:#c7cbd6;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">self</b> was already filled in when <b style="color:#c7cbd6;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">self.sql_db_schema</b> was looked up.</p>
-<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-workshop &middot; code walkthrough</p>
-<p style="position:absolute;right:128px;bottom:64px;font-size:24px;color:#a6abba">2 of 16</p>
+<p style="font-size:21px;color:#a6abba">Everything above <b style="color:#c7cbd6">Args:</b> becomes the tool description; each argument line becomes its parameter description. The body stays three lines.</p>
+</div>
+<div style="width:50%;display:flex;flex-direction:column;gap:12px">
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:24px;color:#5fd68f">sql_db_query_checker &mdash; a second, tool-free model call</p>
+<div style="background:#1f222b;border:1px solid #2a2e3a;border-radius:16px;padding:26px 30px;display:flex;flex-direction:column;gap:4px">
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:20px;color:#e8e6df">def sql_db_query_checker(self, query: str) -&gt; str:</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:20px;color:#5fd68f">&nbsp;&nbsp;prompt = (</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:20px;color:#5fd68f">&nbsp;&nbsp;&nbsp;&nbsp;f"{query}\nDouble check the {self.db.dialect} query..."</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:20px;color:#5fd68f">&nbsp;&nbsp;&nbsp;&nbsp;# NOT IN + NULL, UNION vs UNION ALL, ...</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:20px;color:#5fd68f">&nbsp;&nbsp;)</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:20px;color:#e8e6df">&nbsp;&nbsp;return self.llm.invoke(prompt).content</p>
+</div>
+<p style="font-size:21px;color:#a6abba">It can rewrite a bad query, but it cannot execute one: <b style="color:#c7cbd6">self.llm</b>, not a tool-bound model, so there is no recursion.</p>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:60px;font-size:23px;color:#a6abba">agents-tutorial &middot; code walkthrough</p>
+<p style="position:absolute;right:128px;bottom:60px;font-size:23px;color:#a6abba">2 of 12</p>
 </section>
 </div>
 <div class="slide-stage" data-index="4">
-<section id="code02-tools-sqltools" data-transition="fade" style="background:#14161c;color:#e8e6df;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;justify-content:flex-start;gap:40px">
-<div style="display:flex;flex-direction:column;gap:16px">
+<section id="code02-modeltools" data-transition="fade" style="background:#14161c;color:#e8e6df;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;padding:112px 128px 152px;display:flex;flex-direction:column;justify-content:center;gap:30px">
+<div style="display:flex;flex-direction:column;gap:14px">
 <p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:28px;color:#f2b544">01 &middot; TOOLS</p>
-<h2 style="font-size:72px;font-weight:700;color:#f5f4f0">One Tool, Read End to End</h2>
+<h2 style="font-size:68px;font-weight:700;color:#f5f4f0">Docstring &rarr; JSON Schema</h2>
 </div>
-<div style="background:#1f222b;border:1px solid #2a2e3a;border-radius:16px;padding:40px 56px;display:flex;flex-direction:column;gap:6px">
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:24px;color:#e8e6df">def sql_db_schema(self, table_names: str) -> str:</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:24px;color:#5fd68f">&nbsp;&nbsp;&nbsp;&nbsp;"""Get the CREATE TABLE statement and sample rows.</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:24px;color:#5fd68f">&nbsp;&nbsp;&nbsp;&nbsp;Args:</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:24px;color:#5fd68f">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;table_names: A comma-separated list...</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:24px;color:#5fd68f">&nbsp;&nbsp;&nbsp;&nbsp;"""</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:24px;color:#e8e6df">&nbsp;&nbsp;&nbsp;&nbsp;names = [n.strip() for n in table_names.split(",")]</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:24px;color:#e8e6df">&nbsp;&nbsp;&nbsp;&nbsp;return self.db.get_table_info_no_throw(names)</p>
+<div style="display:flex;gap:32px;flex:0 0 auto;min-height:0">
+<div style="width:44%;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;gap:18px;background:#1f222b;border:1px solid #2a2e3a;border-radius:14px;padding:18px 22px">
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:26px;color:#f2b544">1</p>
+<p style="font-size:21px;color:#c7cbd6"><b style="color:#e8e6df">inspect.getdoc(tool)</b> &rarr; split at <b style="color:#e8e6df">Args:</b>. Before it: the tool description. After it: one doc line per argument.</p>
 </div>
-<p style="font-size:28px;color:#a6abba">Just a bound method on <b style="color:#c7cbd6;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">SQLTools</b> &mdash; <b style="color:#c7cbd6;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">self.db</b>/<b style="color:#c7cbd6;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">self.llm</b> set once in <b style="color:#c7cbd6;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">__init__</b>. No <b style="color:#c7cbd6">BaseTool</b> subclass, no pydantic <b style="color:#c7cbd6;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">args_schema</b> &mdash; the docstring and signature themselves ARE the schema source.</p>
-<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-workshop &middot; code walkthrough</p>
-<p style="position:absolute;right:128px;bottom:64px;font-size:24px;color:#a6abba">3 of 16</p>
+<div style="display:flex;gap:18px;background:#1f222b;border:1px solid #2a2e3a;border-radius:14px;padding:18px 22px">
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:26px;color:#f2b544">2</p>
+<p style="font-size:21px;color:#c7cbd6">Parse <b style="color:#e8e6df">name: description</b> lines. Wrapped lines fold into the previous argument, so long docs survive.</p>
+</div>
+<div style="display:flex;gap:18px;background:#1f222b;border:1px solid #2a2e3a;border-radius:14px;padding:18px 22px">
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:26px;color:#f2b544">3</p>
+<p style="font-size:21px;color:#c7cbd6"><b style="color:#e8e6df">inspect.signature(tool)</b> supplies the parameter names. Every arg becomes a string property; no default means <b style="color:#e8e6df">required</b>.</p>
+</div>
+<p style="font-size:21px;color:#a6abba">The result is exactly what <b style="color:#c7cbd6">bind_tools()</b> builds internally &mdash; without a <b style="color:#c7cbd6">BaseTool</b> subclass or pydantic model.</p>
+</div>
+<div style="width:56%;display:flex;flex-direction:column;gap:12px">
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:22px;color:#a6abba">ModelTools.schemas([...]) &rarr; sql_db_schema</p>
+<div style="background:#1f222b;border:1px solid #2a2e3a;border-radius:16px;padding:24px 30px;display:flex;flex-direction:column;gap:2px">
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:19px;color:#a6abba">{"type": "function", "function": {</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:19px;color:#e8e6df">&nbsp;&nbsp;"name": <span style="color:#5fd68f">"sql_db_schema"</span>,</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:19px;color:#e8e6df">&nbsp;&nbsp;"description": "Get the CREATE TABLE statement...",</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:19px;color:#e8e6df">&nbsp;&nbsp;"parameters": {</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:19px;color:#e8e6df">&nbsp;&nbsp;&nbsp;&nbsp;"type": "object",</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:19px;color:#e8e6df">&nbsp;&nbsp;&nbsp;&nbsp;"properties": {</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:19px;color:#e8e6df">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"table_names": {"type": <span style="color:#5fd68f">"string"</span>,</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:19px;color:#e8e6df">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"description": "A comma-separated list..."}</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:19px;color:#e8e6df">&nbsp;&nbsp;&nbsp;&nbsp;},</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:19px;color:#e8e6df">&nbsp;&nbsp;&nbsp;&nbsp;"required": ["table_names"]</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:19px;color:#e8e6df">&nbsp;&nbsp;}}}</p>
+</div>
+<p style="font-size:20px;color:#a6abba">Ollama&rsquo;s chat API consumes this <b style="color:#c7cbd6">"tools"</b> list directly. Tools with no args skip <b style="color:#c7cbd6">required</b> entirely.</p>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:60px;font-size:23px;color:#a6abba">agents-tutorial &middot; code walkthrough</p>
+<p style="position:absolute;right:128px;bottom:60px;font-size:23px;color:#a6abba">3 of 12</p>
 </section>
 </div>
 <div class="slide-stage" data-index="5">
-<section id="code02-tools-search" data-transition="fade" style="background:#14161c;color:#e8e6df;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;justify-content:flex-start;gap:40px">
-<div style="display:flex;flex-direction:column;gap:16px">
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:28px;color:#f2b544">01 &middot; TOOLS</p>
-<h2 style="font-size:72px;font-weight:700;color:#f5f4f0">The Search Tool</h2>
+<section id="code02-memory" data-transition="fade" style="background:#14161c;color:#e8e6df;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;padding:112px 128px 152px;display:flex;flex-direction:column;justify-content:center;gap:28px">
+<div style="display:flex;flex-direction:column;gap:14px">
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:28px;color:#f2b544">02 &middot; MEMORY</p>
+<h2 style="font-size:68px;font-weight:700;color:#f5f4f0">A Dict With Three Methods</h2>
 </div>
-<div style="background:#1f222b;border:1px solid #2a2e3a;border-radius:16px;padding:40px 56px;display:flex;flex-direction:column;gap:6px">
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:25px;color:#e8e6df">def duckduckgo_search(query: str) -> str:</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:25px;color:#5fd68f">&nbsp;&nbsp;&nbsp;&nbsp;"""Search the web for something the database can&rsquo;t answer.</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:25px;color:#5fd68f">&nbsp;&nbsp;&nbsp;&nbsp;Args:</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:25px;color:#5fd68f">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;query: What to search for..."""</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:25px;color:#e8e6df">&nbsp;&nbsp;&nbsp;&nbsp;with DDGS() as ddgs:</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:25px;color:#e8e6df">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;results = list(ddgs.text(query, max_results=5))</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:25px;color:#e8e6df">&nbsp;&nbsp;&nbsp;&nbsp;return " ".join(r["body"] for r in results)</p>
+<div style="background:#1f222b;border:1px solid #2a2e3a;border-radius:16px;padding:24px 34px;display:flex;flex-direction:column;gap:3px">
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:21px;color:#e8e6df">class InMemorySaver:</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:21px;color:#9aa0ae">&nbsp;&nbsp;def __init__(self): self._threads: dict[str, list] = {}</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:21px;color:#5fd68f">&nbsp;&nbsp;def get_messages(self, thread_id): return self._threads.setdefault(thread_id, [])</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:21px;color:#5fd68f">&nbsp;&nbsp;def append(self, thread_id, message): self.get_messages(thread_id).append(message)</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:21px;color:#e8e6df">&nbsp;&nbsp;def seed_system_message(self, thread_id, prompt):</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:21px;color:#e8e6df">&nbsp;&nbsp;&nbsp;&nbsp;if not self.get_messages(thread_id):</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:21px;color:#e8e6df">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;self.append(thread_id, SystemMessage(content=prompt))</p>
 </div>
-<p style="font-size:27px;color:#a6abba">Calls the <b style="color:#c7cbd6;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">ddgs</b> package directly &mdash; the same library LangChain&rsquo;s <b style="color:#c7cbd6">DuckDuckGoSearchRun</b> wraps &mdash; instead of going through a LangChain tool class. A module-level function, not a method: it needs no <b style="color:#c7cbd6;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">db</b> or <b style="color:#c7cbd6;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">llm</b>, so there&rsquo;s nothing to store on <b style="color:#c7cbd6;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">self</b> &mdash; and <b style="color:#c7cbd6;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">ModelTools</b> reads it exactly the same way it reads a bound method.</p>
-<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-workshop &middot; code walkthrough</p>
-<p style="position:absolute;right:128px;bottom:64px;font-size:24px;color:#a6abba">4 of 16</p>
+<div style="display:flex;gap:24px">
+<div style="flex:1;display:flex;flex-direction:column;gap:8px;background:#1f222b;border:1px solid #2a2e3a;border-radius:14px;padding:18px 24px">
+<h3 style="font-size:24px;font-weight:600;color:#5fd68f">get_messages</h3>
+<p style="font-size:20px;color:#c7cbd6">Read a thread; create it lazily with <b style="color:#e8e6df">setdefault</b> the first time.</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:8px;background:#1f222b;border:1px solid #2a2e3a;border-radius:14px;padding:18px 24px">
+<h3 style="font-size:24px;font-weight:600;color:#5fd68f">append</h3>
+<p style="font-size:20px;color:#c7cbd6">The only sanctioned write. Every AI, Human, and Tool message goes through it.</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:8px;background:#1f222b;border:1px solid #2a2e3a;border-radius:14px;padding:18px 24px">
+<h3 style="font-size:24px;font-weight:600;color:#5fd68f">seed_system_message</h3>
+<p style="font-size:20px;color:#c7cbd6">No-op once history exists; otherwise the system prompt becomes message zero.</p>
+</div>
+</div>
+<p style="font-size:22px;color:#a6abba">Same contract as LangGraph&rsquo;s checkpointer, minus the checkpoint machinery. The store is <b style="color:#c7cbd6">{thread_id: [messages]}</b> and lives only in this process.</p>
+<p style="position:absolute;left:128px;bottom:60px;font-size:23px;color:#a6abba">agents-tutorial &middot; code walkthrough</p>
+<p style="position:absolute;right:128px;bottom:60px;font-size:23px;color:#a6abba">4 of 12</p>
 </section>
 </div>
 <div class="slide-stage" data-index="6">
-<section id="code02-tools-modeltools" data-transition="fade" style="background:#14161c;color:#e8e6df;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;justify-content:flex-start;gap:40px">
-<div style="display:flex;flex-direction:column;gap:16px">
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:28px;color:#f2b544">01 &middot; TOOLS</p>
-<h2 style="font-size:72px;font-weight:700;color:#f5f4f0">The ModelTools Class</h2>
+<section id="code02-memory-thread" data-transition="fade" style="background:#14161c;color:#e8e6df;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;padding:112px 128px 152px;display:flex;flex-direction:column;justify-content:center;gap:30px">
+<div style="display:flex;flex-direction:column;gap:14px">
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:28px;color:#f2b544">02 &middot; MEMORY</p>
+<h2 style="font-size:68px;font-weight:700;color:#f5f4f0">One thread_id, Every Turn</h2>
 </div>
-<div style="background:#1f222b;border:1px solid #2a2e3a;border-radius:16px;padding:40px 56px;display:flex;flex-direction:column;gap:10px">
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:27px;color:#e8e6df">class ModelTools:</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:27px;color:#5fd68f">&nbsp;&nbsp;&nbsp;&nbsp;@staticmethod</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:27px;color:#5fd68f">&nbsp;&nbsp;&nbsp;&nbsp;def schemas(tools: list) -> list[dict]:</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:27px;color:#5fd68f">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return [ModelTools._tool_schema(t) for t in tools]</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:27px;color:#e8e6df">&nbsp;&nbsp;&nbsp;&nbsp;@staticmethod</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:27px;color:#e8e6df">&nbsp;&nbsp;&nbsp;&nbsp;def _tool_schema(tool) -> dict: ...</p>
+<div style="display:flex;gap:32px;flex:0 0 auto;min-height:0">
+<div style="width:56%;display:flex;flex-direction:column;gap:12px">
+<div style="background:#1f222b;border:1px solid #2a2e3a;border-radius:16px;padding:26px 32px;display:flex;flex-direction:column;gap:6px">
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:23px;color:#e8e6df">thread_id = st.session_state["thread_id"]</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:23px;color:#5fd68f">prior_len = len(agent.get_state(thread_id))</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:23px;color:#5fd68f">answer = agent.invoke(question, thread_id, max_steps)</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:23px;color:#e8e6df">full = agent.get_state(thread_id)</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:23px;color:#e8e6df">trajectory = [m for m in full[prior_len:]</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:23px;color:#e8e6df">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if m.type != "system"]</p>
 </div>
-<p style="font-size:28px;color:#a6abba">Two static methods, no instance state. <b style="color:#c7cbd6;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">schemas()</b> is just a map over <b style="color:#c7cbd6;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">_tool_schema()</b> &mdash; one call per tool in the list (next slide). Static because nothing here depends on a particular <b style="color:#c7cbd6;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">db</b>, <b style="color:#c7cbd6;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">llm</b>, or conversation &mdash; it&rsquo;s pure introspection of the function object itself.</p>
-<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-workshop &middot; code walkthrough</p>
-<p style="position:absolute;right:128px;bottom:64px;font-size:24px;color:#a6abba">5 of 16</p>
+<p style="font-size:22px;color:#a6abba"><b style="color:#c7cbd6">prior_len</b> slices out this turn; the <b style="color:#c7cbd6">system</b> filter handles the one-time seed on a brand-new thread. Without it, the trajectory would start with the prompt.</p>
+<p style="font-size:22px;color:#a6abba">The app never reaches into <b style="color:#c7cbd6">agent.checkpointer</b> &mdash; <b style="color:#c7cbd6">get_state()</b> is the public read.</p>
+</div>
+<div style="width:44%;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;gap:16px;align-items:flex-start;background:#1f222b;border:1px solid #2a2e3a;border-radius:12px;padding:14px 20px">
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:23px;color:#f2b544">1</p>
+<p style="font-size:20px;color:#c7cbd6">Connect &rarr; a fresh <b style="color:#e8e6df">uuid4()</b> becomes <b style="color:#e8e6df">thread_id</b>.</p>
+</div>
+<div style="display:flex;gap:16px;align-items:flex-start;background:#1f222b;border:1px solid #2a2e3a;border-radius:12px;padding:14px 20px">
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:23px;color:#f2b544">2</p>
+<p style="font-size:20px;color:#c7cbd6">First <b style="color:#e8e6df">invoke()</b> seeds the system prompt, then appends the question.</p>
+</div>
+<div style="display:flex;gap:16px;align-items:flex-start;background:#1f222b;border:1px solid #2a2e3a;border-radius:12px;padding:14px 20px">
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:23px;color:#f2b544">3</p>
+<p style="font-size:20px;color:#c7cbd6">Each loop appends the AI message and every ToolMessage to the same list.</p>
+</div>
+<div style="display:flex;gap:16px;align-items:flex-start;background:#1f222b;border:1px solid #2a2e3a;border-radius:12px;padding:14px 20px">
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:23px;color:#f2b544">4</p>
+<p style="font-size:20px;color:#c7cbd6">Next question reuses the id, so the model sees the whole conversation.</p>
+</div>
+<div style="display:flex;gap:16px;align-items:flex-start;background:#1f222b;border:1px solid #2a2e3a;border-radius:12px;padding:14px 20px">
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:23px;color:#f2b544">5</p>
+<p style="font-size:20px;color:#c7cbd6">Clear Chat rotates the id; the old thread becomes unreachable.</p>
+</div>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:60px;font-size:23px;color:#a6abba">agents-tutorial &middot; code walkthrough</p>
+<p style="position:absolute;right:128px;bottom:60px;font-size:23px;color:#a6abba">5 of 12</p>
 </section>
 </div>
 <div class="slide-stage" data-index="7">
-<section id="code02-tools-schema" data-transition="fade" style="background:#14161c;color:#e8e6df;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;justify-content:flex-start;gap:40px">
-<div style="display:flex;flex-direction:column;gap:16px">
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:28px;color:#f2b544">01 &middot; TOOLS</p>
-<h2 style="font-size:72px;font-weight:700;color:#f5f4f0">Docstring &rarr; JSON Schema</h2>
+<section id="code02-init" data-transition="fade" style="background:#14161c;color:#e8e6df;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;padding:112px 128px 152px;display:flex;flex-direction:column;justify-content:center;gap:30px">
+<div style="display:flex;flex-direction:column;gap:14px">
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:28px;color:#f2b544">03 &middot; DEEPAGENT</p>
+<h2 style="font-size:68px;font-weight:700;color:#f5f4f0">Four Arguments, Five Attributes</h2>
 </div>
-<p style="font-size:28px;color:#a6abba"><b style="color:#c7cbd6;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">ModelTools._tool_schema()</b> splits the docstring at <b style="color:#c7cbd6">"Args:"</b>, reads parameter names via <b style="color:#c7cbd6;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">inspect.signature()</b>, and assembles this &mdash; verified by actually running it on <b style="color:#c7cbd6;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">sql_db_schema</b>:</p>
-<div style="background:#1f222b;border:1px solid #2a2e3a;border-radius:16px;padding:40px 56px;display:flex;flex-direction:column;gap:6px">
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:23px;color:#a6abba">{"type": "function", "function": {</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:23px;color:#e8e6df">&nbsp;&nbsp;"name": <span style="color:#5fd68f">"sql_db_schema"</span>,</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:23px;color:#e8e6df">&nbsp;&nbsp;"description": "Get the CREATE TABLE statement...",</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:23px;color:#e8e6df">&nbsp;&nbsp;"parameters": {"type": "object", "properties": {</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:23px;color:#e8e6df">&nbsp;&nbsp;&nbsp;&nbsp;"table_names": {"type": <span style="color:#5fd68f">"string"</span>, "description": "..."}</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:23px;color:#e8e6df">&nbsp;&nbsp;}, "required": ["table_names"]}}}</p>
+<div style="display:flex;gap:32px;flex:0 0 auto;min-height:0">
+<div style="width:53%;display:flex;flex-direction:column;gap:10px">
+<div style="background:#1f222b;border:1px solid #2a2e3a;border-radius:16px;padding:24px 30px;display:flex;flex-direction:column;gap:3px">
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:21px;color:#e8e6df">class DeepAgent:</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:21px;color:#e8e6df">&nbsp;&nbsp;def __init__(self, model, tools, system_prompt, checkpointer):</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:21px;color:#5fd68f">&nbsp;&nbsp;&nbsp;&nbsp;self.llm = model</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:21px;color:#5fd68f">&nbsp;&nbsp;&nbsp;&nbsp;self.tool_schemas = ModelTools.schemas(tools)</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:21px;color:#e8e6df">&nbsp;&nbsp;&nbsp;&nbsp;self.tools_by_name = {t.__name__: t for t in tools}</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:21px;color:#e8e6df">&nbsp;&nbsp;&nbsp;&nbsp;self.tool_names = list(self.tools_by_name)</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:21px;color:#e8e6df">&nbsp;&nbsp;&nbsp;&nbsp;self.system_prompt = system_prompt</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:21px;color:#e8e6df">&nbsp;&nbsp;&nbsp;&nbsp;self.checkpointer = checkpointer</p>
 </div>
-<p style="font-size:28px;color:#a6abba">The exact shape Ollama&rsquo;s chat API expects in its <b style="color:#c7cbd6">"tools"</b> list &mdash; and the exact shape <b style="color:#c7cbd6;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">convert_to_openai_tool</b> (what the real <b style="color:#c7cbd6;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">bind_tools()</b> calls internally) produces for the same function.</p>
-<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-workshop &middot; code walkthrough</p>
-<p style="position:absolute;right:128px;bottom:64px;font-size:24px;color:#a6abba">6 of 16</p>
+<p style="font-size:21px;color:#a6abba">The same <b style="color:#c7cbd6">(model, tools, system_prompt, checkpointer)</b> shape <b style="color:#c7cbd6">create_deep_agent</b> takes &mdash; but no <b style="color:#c7cbd6">RunnableBinding</b> and no graph compile step.</p>
+</div>
+<div style="width:47%;display:flex;flex-direction:column;border:1px solid #2a2e3a;border-radius:16px;overflow:hidden">
+<div style="display:flex;gap:18px;background:#1f222b;padding:12px 20px">
+<p style="width:36%;font-size:19px;color:#f2b544;font-weight:600">Attribute</p>
+<p style="width:64%;font-size:19px;color:#f2b544;font-weight:600">Job</p>
+</div>
+<div style="display:flex;gap:18px;background:#181b22;padding:12px 20px;border-top:1px solid #2a2e3a">
+<p style="width:36%;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;color:#5fd68f">llm</p>
+<p style="width:64%;font-size:19px;color:#c7cbd6">The ChatOllama instance</p>
+</div>
+<div style="display:flex;gap:18px;background:#1f222b;padding:12px 20px;border-top:1px solid #2a2e3a">
+<p style="width:36%;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;color:#5fd68f">tool_schemas</p>
+<p style="width:64%;font-size:19px;color:#c7cbd6">JSON list sent on every model call</p>
+</div>
+<div style="display:flex;gap:18px;background:#181b22;padding:12px 20px;border-top:1px solid #2a2e3a">
+<p style="width:36%;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;color:#5fd68f">tools_by_name</p>
+<p style="width:64%;font-size:19px;color:#c7cbd6">Name &rarr; callable dispatch map</p>
+</div>
+<div style="display:flex;gap:18px;background:#1f222b;padding:12px 20px;border-top:1px solid #2a2e3a">
+<p style="width:36%;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;color:#5fd68f">system_prompt</p>
+<p style="width:64%;font-size:19px;color:#c7cbd6">Seeded as the first message</p>
+</div>
+<div style="display:flex;gap:18px;background:#181b22;padding:12px 20px;border-top:1px solid #2a2e3a">
+<p style="width:36%;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:18px;color:#5fd68f">checkpointer</p>
+<p style="width:64%;font-size:19px;color:#c7cbd6">thread_id &rarr; message list store</p>
+</div>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:60px;font-size:23px;color:#a6abba">agents-tutorial &middot; code walkthrough</p>
+<p style="position:absolute;right:128px;bottom:60px;font-size:23px;color:#a6abba">6 of 12</p>
 </section>
 </div>
 <div class="slide-stage" data-index="8">
-<section id="code02-memory" data-transition="fade" style="background:#14161c;color:#e8e6df;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;justify-content:flex-start;gap:56px">
-<div style="display:flex;flex-direction:column;gap:16px">
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:28px;color:#f2b544">02 &middot; MEMORY</p>
-<h2 style="font-size:72px;font-weight:700;color:#f5f4f0">A Plain Dict, Not a Checkpointer</h2>
+<section id="code02-prompt" data-transition="fade" style="background:#14161c;color:#e8e6df;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;padding:112px 128px 152px;display:flex;flex-direction:column;justify-content:center;gap:30px">
+<div style="display:flex;flex-direction:column;gap:14px">
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:28px;color:#f2b544">03 &middot; DEEPAGENT</p>
+<h2 style="font-size:68px;font-weight:700;color:#f5f4f0">How the Model Sees a Turn</h2>
 </div>
-<div style="background:#1f222b;border:1px solid #2a2e3a;border-radius:16px;padding:48px 56px;display:flex;flex-direction:column;gap:10px">
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:28px;color:#e8e6df">class InMemorySaver:</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:26px;color:#5fd68f">&nbsp;&nbsp;&nbsp;&nbsp;def get_messages(self, thread_id): ...</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:26px;color:#5fd68f">&nbsp;&nbsp;&nbsp;&nbsp;def append(self, thread_id, message): ...</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:26px;color:#5fd68f">&nbsp;&nbsp;&nbsp;&nbsp;def seed_system_message(self, thread_id, prompt): ...</p>
+<div style="display:flex;gap:32px;flex:0 0 auto;min-height:0">
+<div style="width:54%;display:flex;flex-direction:column;gap:12px">
+<div style="background:#1f222b;border:1px solid #2a2e3a;border-radius:16px;padding:24px 30px;display:flex;flex-direction:column;gap:6px">
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:21px;color:#5fd68f">self.checkpointer.seed_system_message(thread_id, self.system_prompt)</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:21px;color:#e8e6df">self.checkpointer.append(thread_id, HumanMessage(content=question))</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:21px;color:#e8e6df">messages = self.checkpointer.get_messages(thread_id)</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:21px;color:#5fd68f">ai_message = self.llm.invoke(messages, tools=self.tool_schemas)</p>
 </div>
-<p style="font-size:30px;color:#a6abba">A <b style="color:#c7cbd6;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">{thread_id: [messages]}</b> dict &mdash; the same role 01&rsquo;s LangGraph <b style="color:#c7cbd6;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">InMemorySaver</b> plays, with the checkpoint machinery stripped away. <b style="color:#c7cbd6;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">DeepAgent</b> reads and writes through it exclusively &mdash; <b style="color:#c7cbd6;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">get_state(thread_id)</b> is the only thing the app itself touches.</p>
-<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-workshop &middot; code walkthrough</p>
-<p style="position:absolute;right:128px;bottom:64px;font-size:24px;color:#a6abba">7 of 16</p>
+<p style="font-size:22px;color:#a6abba">The system prompt is not a separate argument to <b style="color:#c7cbd6">invoke()</b> &mdash; it is message zero in the thread&rsquo;s own history, seeded once.</p>
+<p style="font-size:22px;color:#a6abba"><b style="color:#c7cbd6">tools=</b> is passed explicitly on every call. There is no persistent binding object to keep in sync.</p>
+</div>
+<div style="width:46%;display:flex;flex-direction:column;gap:8px">
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:21px;color:#a6abba">The full message list on turn two</p>
+<div style="background:#1f222b;border:1px solid #f2b544;border-radius:10px;padding:10px 18px"><p style="font-size:18px;color:#f2b544">SYSTEM &nbsp; You are an agent designed...</p></div>
+<div style="background:#1f222b;border:1px solid #2a2e3a;border-radius:10px;padding:10px 18px"><p style="font-size:18px;color:#c7cbd6">HUMAN &nbsp;&nbsp; Which artist sold the most?</p></div>
+<div style="background:#1f222b;border:1px solid #2a2e3a;border-radius:10px;padding:10px 18px"><p style="font-size:18px;color:#5fd68f">AI &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; tool_calls=[sql_db_query(...)]</p></div>
+<div style="background:#1f222b;border:1px solid #2a2e3a;border-radius:10px;padding:10px 18px"><p style="font-size:18px;color:#5fd68f">TOOL &nbsp;&nbsp;&nbsp; "Iron Maiden, 213"</p></div>
+<div style="background:#1f222b;border:1px solid #2a2e3a;border-radius:10px;padding:10px 18px"><p style="font-size:18px;color:#c7cbd6">AI &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "Iron Maiden sold the most..."</p></div>
+<div style="background:#1f222b;border:1px solid #2a2e3a;border-radius:10px;padding:10px 18px"><p style="font-size:18px;color:#c7cbd6">HUMAN &nbsp;&nbsp; And their best album?</p></div>
+<p style="font-size:19px;color:#a6abba">Turn two sends all six messages plus the tool menu in one call.</p>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:60px;font-size:23px;color:#a6abba">agents-tutorial &middot; code walkthrough</p>
+<p style="position:absolute;right:128px;bottom:60px;font-size:23px;color:#a6abba">7 of 12</p>
 </section>
 </div>
 <div class="slide-stage" data-index="9">
-<section id="code02-memory-methods" data-transition="fade" style="display:flex; flex-direction:column; gap:48px; padding:128px 128px 160px; background:#14161c">
-  <div style="display:flex; flex-direction:column; gap:16px">
-    <p style="font-family:monospace; font-size:28px; color:#f2b544">02 · MEMORY</p>
-    <h2 style="font-family:sans-serif; font-size:72px; font-weight:700; color:#f5f4f0">Three Methods, Three Jobs</h2>
-  </div>
-  <div style="display:flex; flex-direction:row; gap:32px; flex:1">
-    <div style="display:flex; flex-direction:column; gap:16px; flex:1; padding:40px; background:#1f222b; border:1px solid #2a2e3a; border-radius:16px">
-      <h3 style="font-family:monospace; font-size:28px; font-weight:600; color:#5fd68f">get_messages</h3>
-      <p style="font-family:sans-serif; font-size:24px; color:#c7cbd6">Returns a thread’s list, creating a new empty one via <span style="color:#e8e6df"><b>dict.setdefault</b></span> the first time it’s seen.</p>
-    </div>
-    <div style="display:flex; flex-direction:column; gap:16px; flex:1; padding:40px; background:#1f222b; border:1px solid #2a2e3a; border-radius:16px">
-      <h3 style="font-family:monospace; font-size:28px; font-weight:600; color:#5fd68f">append</h3>
-      <p style="font-family:sans-serif; font-size:24px; color:#c7cbd6">The only sanctioned way to add a message — everywhere in <span style="color:#e8e6df"><b>DeepAgent</b></span> goes through this instead of mutating the list directly.</p>
-    </div>
-    <div style="display:flex; flex-direction:column; gap:16px; flex:1; padding:40px; background:#1f222b; border:1px solid #2a2e3a; border-radius:16px">
-      <h3 style="font-family:monospace; font-size:26px; font-weight:600; color:#5fd68f">seed_system_message</h3>
-      <p style="font-family:sans-serif; font-size:24px; color:#c7cbd6">A no-op once the thread has any history; otherwise prepends the system prompt as its very <span style="color:#f2b544">first</span> message.</p>
-    </div>
-  </div>
-  <p style="font-family:sans-serif; font-size:28px; color:#a6abba">Together: a brand-new <span style="color:#c7cbd6"><b>thread_id</b></span> gets seeded once, then every turn just <span style="color:#c7cbd6"><b>append()</b></span>s — <span style="color:#c7cbd6"><b>get_messages()</b></span> always reflects the full conversation so far.</p>
-  <p style="position:absolute; bottom:64px; left:128px; font-family:sans-serif; font-size:24px; color:#a6abba">agents-workshop · code walkthrough</p>
-  <p style="position:absolute; right:128px; bottom:64px; font-family:sans-serif; font-size:24px; color:#a6abba">8 of 16</p>
+<section id="code02-invoke" data-transition="fade" style="background:#14161c;color:#e8e6df;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;padding:112px 128px 152px;display:flex;flex-direction:column;justify-content:center;gap:28px">
+<div style="display:flex;flex-direction:column;gap:14px">
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:28px;color:#f2b544">03 &middot; DEEPAGENT</p>
+<h2 style="font-size:68px;font-weight:700;color:#f5f4f0">invoke(): The Loop, Spelled Out</h2>
+</div>
+<div style="display:flex;gap:32px;flex:0 0 auto;min-height:0">
+<div style="width:62%;display:flex;flex-direction:column;gap:10px">
+<div style="background:#1f222b;border:1px solid #2a2e3a;border-radius:16px;padding:24px 30px;display:flex;flex-direction:column;gap:3px">
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:20px;color:#e8e6df">for _ in range(max_steps):</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:20px;color:#e8e6df">&nbsp;&nbsp;messages = self.checkpointer.get_messages(thread_id)</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:20px;color:#5fd68f">&nbsp;&nbsp;ai_message = self.llm.invoke(messages, tools=self.tool_schemas)&nbsp;&nbsp;# Thought</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:20px;color:#e8e6df">&nbsp;&nbsp;self.checkpointer.append(thread_id, ai_message)</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:20px;color:#5fd68f">&nbsp;&nbsp;if not ai_message.tool_calls:</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:20px;color:#5fd68f">&nbsp;&nbsp;&nbsp;&nbsp;return ai_message.content&nbsp;&nbsp;# Answer</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:20px;color:#e8e6df">&nbsp;&nbsp;for call in ai_message.tool_calls:&nbsp;&nbsp;# Action(s)</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:20px;color:#e8e6df">&nbsp;&nbsp;&nbsp;&nbsp;tool = self.tools_by_name[call["name"]]</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:20px;color:#e8e6df">&nbsp;&nbsp;&nbsp;&nbsp;result = tool(**call["args"])</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:20px;color:#e8e6df">&nbsp;&nbsp;&nbsp;&nbsp;self.checkpointer.append(thread_id, ToolMessage(</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:20px;color:#e8e6df">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;content=str(result), tool_call_id=call["id"]))&nbsp;&nbsp;# Observation</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:20px;color:#f2b544">return None&nbsp;&nbsp;# ran out of steps</p>
+</div>
+<p style="font-size:20px;color:#a6abba">One model turn can request several tools; every result is appended before the next model call.</p>
+</div>
+<div style="width:38%;display:flex;flex-direction:column;gap:10px">
+<div style="background:#1f222b;border:1px solid #2a2e3a;border-radius:12px;padding:14px 20px">
+<h3 style="font-size:22px;font-weight:600;color:#5fd68f">Thought</h3>
+<p style="font-size:19px;color:#c7cbd6">The model reads history plus schemas and chooses the next move.</p>
+</div>
+<div style="background:#1f222b;border:1px solid #2a2e3a;border-radius:12px;padding:14px 20px">
+<h3 style="font-size:22px;font-weight:600;color:#5fd68f">Action</h3>
+<p style="font-size:19px;color:#c7cbd6">Look up the callable by name and invoke it with <b style="color:#e8e6df">**args</b>.</p>
+</div>
+<div style="background:#1f222b;border:1px solid #2a2e3a;border-radius:12px;padding:14px 20px">
+<h3 style="font-size:22px;font-weight:600;color:#5fd68f">Observation</h3>
+<p style="font-size:19px;color:#c7cbd6">A <b style="color:#e8e6df">ToolMessage</b> tagged with <b style="color:#e8e6df">tool_call_id</b> so replies match requests.</p>
+</div>
+<div style="background:#1f222b;border:1px solid #f2b544;border-radius:12px;padding:14px 20px">
+<h3 style="font-size:22px;font-weight:600;color:#f2b544">Answer</h3>
+<p style="font-size:19px;color:#c7cbd6">No <b style="color:#e8e6df">tool_calls</b> means exit; the loop has no other success path.</p>
+</div>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:60px;font-size:23px;color:#a6abba">agents-tutorial &middot; code walkthrough</p>
+<p style="position:absolute;right:128px;bottom:60px;font-size:23px;color:#a6abba">8 of 12</p>
 </section>
 </div>
 <div class="slide-stage" data-index="10">
-<section id="code02-memory-usage" data-transition="fade" style="background:#14161c;color:#e8e6df;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;justify-content:flex-start;gap:56px">
-<div style="display:flex;flex-direction:column;gap:16px">
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:28px;color:#f2b544">02 &middot; MEMORY</p>
-<h2 style="font-size:72px;font-weight:700;color:#f5f4f0">One thread_id, Every Turn</h2>
+<section id="code02-getstate-trace" data-transition="fade" style="background:#14161c;color:#e8e6df;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;padding:112px 128px 152px;display:flex;flex-direction:column;justify-content:center;gap:30px">
+<div style="display:flex;flex-direction:column;gap:14px">
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:28px;color:#f2b544">03 &middot; DEEPAGENT</p>
+<h2 style="font-size:68px;font-weight:700;color:#f5f4f0">Read State, Then Trace the Turn</h2>
 </div>
-<div style="background:#1f222b;border:1px solid #2a2e3a;border-radius:16px;padding:48px 56px;display:flex;flex-direction:column;gap:10px">
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:28px;color:#e8e6df">thread_id = st.session_state["thread_id"]</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:28px;color:#5fd68f">prior_len = len(agent.get_state(thread_id))</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:28px;color:#5fd68f">answer = agent.invoke(question, thread_id, max_steps)</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:28px;color:#e8e6df">trajectory = agent.get_state(thread_id)[prior_len:]</p>
+<div style="display:flex;gap:28px;flex:0 0 auto;min-height:0">
+<div style="width:50%;display:flex;flex-direction:column;gap:12px">
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:22px;color:#5fd68f">get_state() &mdash; reading, not owning</p>
+<div style="background:#1f222b;border:1px solid #2a2e3a;border-radius:16px;padding:26px 30px;display:flex;flex-direction:column;gap:4px">
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:20px;color:#e8e6df">def get_state(self, thread_id: str) -&gt; list:</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:20px;color:#5fd68f">&nbsp;&nbsp;return self.checkpointer.get_messages(thread_id)</p>
 </div>
-<p style="font-size:30px;color:#a6abba">Same <b style="color:#c7cbd6;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">thread_id</b> on every turn &mdash; <b style="color:#c7cbd6;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">invoke()</b> seeds the system prompt once, then keeps appending to that thread&rsquo;s list. A fresh <b style="color:#c7cbd6;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">uuid4()</b> on Clear Chat starts a brand-new thread &mdash; the old one just becomes unreachable, the same way rotating 01&rsquo;s LangGraph thread_id does.</p>
-<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-workshop &middot; code walkthrough</p>
-<p style="position:absolute;right:128px;bottom:64px;font-size:24px;color:#a6abba">9 of 16</p>
+<p style="font-size:21px;color:#a6abba"><b style="color:#c7cbd6">DeepAgent</b> does not store the conversation &mdash; the checkpointer does. This one-liner is the public read the Streamlit app uses to slice a turn.</p>
+</div>
+<div style="width:50%;display:flex;flex-direction:column;gap:12px">
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:22px;color:#5fd68f">@mlflow.trace &mdash; one parent span per turn</p>
+<div style="background:#1f222b;border:1px solid #2a2e3a;border-radius:16px;padding:26px 30px;display:flex;flex-direction:column;gap:4px">
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:20px;color:#5fd68f">@mlflow.trace(name="DeepAgent.invoke", span_type="AGENT")</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:20px;color:#e8e6df">def invoke(self, question, thread_id, max_steps):</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:20px;color:#e8e6df">&nbsp;&nbsp;...</p>
+</div>
+<p style="font-size:21px;color:#a6abba">Autolog alone starts a new root trace at every <b style="color:#c7cbd6">llm.invoke()</b>: a 3-tool question logs <b style="color:#f2b544">3 root traces</b>. The decorator makes it <b style="color:#5fd68f">1 trace with 3 nested spans</b>.</p>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:60px;font-size:23px;color:#a6abba">agents-tutorial &middot; code walkthrough</p>
+<p style="position:absolute;right:128px;bottom:60px;font-size:23px;color:#a6abba">9 of 12</p>
 </section>
 </div>
 <div class="slide-stage" data-index="11">
-<section id="code02-loop-init" data-transition="fade" style="background:#14161c;color:#e8e6df;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;justify-content:flex-start;gap:40px">
-<div style="display:flex;flex-direction:column;gap:16px">
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:28px;color:#f2b544">03 &middot; DEEPAGENT</p>
-<h2 style="font-size:72px;font-weight:700;color:#f5f4f0">Assembling DeepAgent</h2>
+<section id="code02-gotchas" data-transition="fade" style="background:#14161c;color:#e8e6df;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;padding:112px 128px 152px;display:flex;flex-direction:column;justify-content:center;gap:28px">
+<div style="display:flex;flex-direction:column;gap:14px">
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:28px;color:#f2b544">04 &middot; DEBUG</p>
+<h2 style="font-size:68px;font-weight:700;color:#f5f4f0">Failure Modes You Will Hit</h2>
 </div>
-<div style="background:#1f222b;border:1px solid #2a2e3a;border-radius:16px;padding:40px 56px;display:flex;flex-direction:column;gap:8px">
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:27px;color:#e8e6df">class DeepAgent:</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:27px;color:#e8e6df">&nbsp;&nbsp;&nbsp;&nbsp;def __init__(self, model, tools, system_prompt, checkpointer):</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:27px;color:#5fd68f">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;self.llm = model</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:27px;color:#5fd68f">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;self.tool_schemas = ModelTools.schemas(tools)</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:27px;color:#e8e6df">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;self.tools_by_name = {t.__name__: t for t in tools}</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:27px;color:#e8e6df">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;self.system_prompt = system_prompt</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:27px;color:#e8e6df">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;self.checkpointer = checkpointer</p>
+<div style="display:flex;gap:22px;flex:0 0 auto;min-height:0">
+<div style="width:33.33%;display:flex;flex-direction:column;gap:22px">
+<div style="background:#1f222b;border:1px solid #2a2e3a;border-radius:14px;padding:22px 26px;display:flex;flex-direction:column;gap:8px">
+<h3 style="font-size:23px;font-weight:600;color:#f2b544">Step limit hit</h3>
+<p style="font-size:19px;color:#c7cbd6"><b style="color:#e8e6df">invoke()</b> returns <b style="color:#e8e6df">None</b>. The UI warns and saves no answer &mdash; but the partial turn remains in memory.</p>
 </div>
-<p style="font-size:28px;color:#a6abba">Same <b style="color:#c7cbd6;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">(model, tools, system_prompt, checkpointer)</b> shape <b style="color:#c7cbd6;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">create_deep_agent</b> takes in 01 &mdash; no <b style="color:#c7cbd6">RunnableBinding</b>, no LangGraph compile step. Just four plain attributes <b style="color:#c7cbd6;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">invoke()</b> reads from directly.</p>
-<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-workshop &middot; code walkthrough</p>
-<p style="position:absolute;right:128px;bottom:64px;font-size:24px;color:#a6abba">10 of 16</p>
+<div style="background:#1f222b;border:1px solid #2a2e3a;border-radius:14px;padding:22px 26px;display:flex;flex-direction:column;gap:8px">
+<h3 style="font-size:23px;font-weight:600;color:#f2b544">Unknown tool name</h3>
+<p style="font-size:19px;color:#c7cbd6"><b style="color:#e8e6df">tools_by_name[call["name"]]</b> raises <b style="color:#e8e6df">KeyError</b>. Schemas and dispatch must be built from the same list.</p>
+</div>
+</div>
+<div style="width:33.33%;display:flex;flex-direction:column;gap:22px">
+<div style="background:#1f222b;border:1px solid #2a2e3a;border-radius:14px;padding:22px 26px;display:flex;flex-direction:column;gap:8px">
+<h3 style="font-size:23px;font-weight:600;color:#5fd68f">Tool failures</h3>
+<p style="font-size:19px;color:#c7cbd6"><b style="color:#e8e6df">run_no_throw()</b> and <b style="color:#e8e6df">get_table_info_no_throw()</b> return error text. The model can read it and retry.</p>
+</div>
+<div style="background:#1f222b;border:1px solid #2a2e3a;border-radius:14px;padding:22px 26px;display:flex;flex-direction:column;gap:8px">
+<h3 style="font-size:23px;font-weight:600;color:#5fd68f">Process restart</h3>
+<p style="font-size:19px;color:#c7cbd6">The dict is in memory. Restart Streamlit and every thread disappears &mdash; this is not persistence.</p>
+</div>
+</div>
+<div style="width:33.33%;display:flex;flex-direction:column;gap:22px">
+<div style="background:#1f222b;border:1px solid #2a2e3a;border-radius:14px;padding:22px 26px;display:flex;flex-direction:column;gap:8px">
+<h3 style="font-size:23px;font-weight:600;color:#5fd68f">New-thread slicing</h3>
+<p style="font-size:19px;color:#c7cbd6">The first turn shifts history by one when the system prompt is seeded. Filter <b style="color:#e8e6df">type != "system"</b> or the prompt leaks into the trajectory.</p>
+</div>
+<div style="background:#1f222b;border:1px solid #2a2e3a;border-radius:14px;padding:22px 26px;display:flex;flex-direction:column;gap:8px">
+<h3 style="font-size:23px;font-weight:600;color:#f2b544">Context growth</h3>
+<p style="font-size:19px;color:#c7cbd6">Every loop resends the whole history. <b style="color:#e8e6df">num_ctx=16384</b> is what keeps tool output from evicting it.</p>
+</div>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:60px;font-size:23px;color:#a6abba">agents-tutorial &middot; code walkthrough</p>
+<p style="position:absolute;right:128px;bottom:60px;font-size:23px;color:#a6abba">10 of 12</p>
 </section>
 </div>
 <div class="slide-stage" data-index="12">
-<section id="code02-deepagent-prompt" data-transition="fade" style="background:#14161c;color:#e8e6df;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;justify-content:flex-start;gap:40px">
-<div style="display:flex;flex-direction:column;gap:16px">
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:28px;color:#f2b544">03 &middot; DEEPAGENT</p>
-<h2 style="font-size:72px;font-weight:700;color:#f5f4f0">How the Model Actually Sees It</h2>
+<section id="code02-compare" data-transition="fade" style="background:#14161c;color:#e8e6df;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;padding:112px 128px 152px;display:flex;flex-direction:column;justify-content:center;gap:30px">
+<div style="display:flex;flex-direction:column;gap:14px">
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:28px;color:#f2b544">04 &middot; COMPARE</p>
+<h2 style="font-size:68px;font-weight:700;color:#f5f4f0">Framework vs. Explicit</h2>
 </div>
-<div style="background:#1f222b;border:1px solid #2a2e3a;border-radius:16px;padding:40px 56px;display:flex;flex-direction:column;gap:8px">
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:26px;color:#5fd68f">self.checkpointer.seed_system_message(thread_id, self.system_prompt)</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:26px;color:#e8e6df">self.checkpointer.append(thread_id, HumanMessage(content=question))</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:26px;color:#e8e6df">messages = self.checkpointer.get_messages(thread_id)</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:26px;color:#e8e6df">&nbsp;</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:26px;color:#5fd68f">ai_message = self.llm.invoke(messages, tools=self.tool_schemas)</p>
+<div style="display:flex;flex-direction:column;border:1px solid #2a2e3a;border-radius:16px;overflow:hidden">
+<div style="display:flex;background:#1f222b;padding:13px 26px;gap:24px">
+<p style="width:18%;font-size:20px;color:#f2b544;font-weight:600">Layer</p>
+<p style="width:41%;font-size:20px;color:#f2b544;font-weight:600">01 &middot; deepagents</p>
+<p style="width:41%;font-size:20px;color:#5fd68f;font-weight:600">02 &middot; explicit</p>
 </div>
-<p style="font-size:27px;color:#a6abba">The system prompt isn&rsquo;t a separate parameter to <b style="color:#c7cbd6;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">invoke()</b> &mdash; it&rsquo;s the first message in the thread&rsquo;s own history, seeded once. <b style="color:#c7cbd6;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">tools=self.tool_schemas</b> is passed explicitly on every call &mdash; no persistent binding. <b style="color:#c7cbd6;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">messages</b> already carries the system prompt, every prior turn, and this turn&rsquo;s question, so the model sees its full context plus its tool menu in one list and one kwarg.</p>
-<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-workshop &middot; code walkthrough</p>
-<p style="position:absolute;right:128px;bottom:64px;font-size:24px;color:#a6abba">11 of 16</p>
+<div style="display:flex;background:#181b22;padding:12px 26px;gap:24px;border-top:1px solid #2a2e3a">
+<p style="width:18%;font-size:19px;color:#e8e6df">Tools</p>
+<p style="width:41%;font-size:19px;color:#c7cbd6">SQLDatabaseToolkit.get_tools()</p>
+<p style="width:41%;font-size:19px;color:#c7cbd6">Hand-written SQLTools + ddgs</p>
+</div>
+<div style="display:flex;background:#1f222b;padding:12px 26px;gap:24px;border-top:1px solid #2a2e3a">
+<p style="width:18%;font-size:19px;color:#e8e6df">Schemas</p>
+<p style="width:41%;font-size:19px;color:#c7cbd6">bind_tools() / BaseTool args_schema</p>
+<p style="width:41%;font-size:19px;color:#c7cbd6">ModelTools introspection</p>
+</div>
+<div style="display:flex;background:#181b22;padding:12px 26px;gap:24px;border-top:1px solid #2a2e3a">
+<p style="width:18%;font-size:19px;color:#e8e6df">Binding</p>
+<p style="width:41%;font-size:19px;color:#c7cbd6">model.bind_tools(tools)</p>
+<p style="width:41%;font-size:19px;color:#c7cbd6">tools=schemas on every invoke</p>
+</div>
+<div style="display:flex;background:#1f222b;padding:12px 26px;gap:24px;border-top:1px solid #2a2e3a">
+<p style="width:18%;font-size:19px;color:#e8e6df">Loop</p>
+<p style="width:41%;font-size:19px;color:#c7cbd6">Compiled LangGraph graph</p>
+<p style="width:41%;font-size:19px;color:#c7cbd6">A plain Python for loop</p>
+</div>
+<div style="display:flex;background:#181b22;padding:12px 26px;gap:24px;border-top:1px solid #2a2e3a">
+<p style="width:18%;font-size:19px;color:#e8e6df">Memory</p>
+<p style="width:41%;font-size:19px;color:#c7cbd6">LangGraph InMemorySaver + thread_id</p>
+<p style="width:41%;font-size:19px;color:#c7cbd6">A dict + three methods</p>
+</div>
+<div style="display:flex;background:#1f222b;padding:12px 26px;gap:24px;border-top:1px solid #2a2e3a">
+<p style="width:18%;font-size:19px;color:#e8e6df">Planning</p>
+<p style="width:41%;font-size:19px;color:#c7cbd6">write_todos + filesystem tools injected</p>
+<p style="width:41%;font-size:19px;color:#c7cbd6">None &mdash; just the five tools</p>
+</div>
+<div style="display:flex;background:#181b22;padding:12px 26px;gap:24px;border-top:1px solid #2a2e3a">
+<p style="width:18%;font-size:19px;color:#e8e6df">Tracing</p>
+<p style="width:41%;font-size:19px;color:#c7cbd6">Nested automatically under the graph run</p>
+<p style="width:41%;font-size:19px;color:#c7cbd6">@mlflow.trace on invoke()</p>
+</div>
+<div style="display:flex;background:#1f222b;padding:12px 26px;gap:24px;border-top:1px solid #2a2e3a">
+<p style="width:18%;font-size:19px;color:#e8e6df">Best for</p>
+<p style="width:41%;font-size:19px;color:#c7cbd6">Shipping an agent fast</p>
+<p style="width:41%;font-size:19px;color:#c7cbd6">Learning or debugging every step</p>
+</div>
+</div>
+<p style="font-size:23px;color:#a6abba">Same shape, same ReAct pattern &mdash; <b style="color:#c7cbd6">01</b> gets there faster, <b style="color:#c7cbd6">02</b> makes every step visible.</p>
+<p style="position:absolute;left:128px;bottom:60px;font-size:23px;color:#a6abba">agents-tutorial &middot; code walkthrough</p>
+<p style="position:absolute;right:128px;bottom:60px;font-size:23px;color:#a6abba">11 of 12</p>
 </section>
 </div>
 <div class="slide-stage" data-index="13">
-<section id="code02-deepagent-getstate" data-transition="fade" style="background:#14161c;color:#e8e6df;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;justify-content:flex-start;gap:56px">
-<div style="display:flex;flex-direction:column;gap:16px">
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:28px;color:#f2b544">03 &middot; DEEPAGENT</p>
-<h2 style="font-size:72px;font-weight:700;color:#f5f4f0">get_state(): Reading, Not Owning</h2>
+<section id="code02-recap" data-transition="fade" style="background:#0d0f13;color:#e8e6df;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;padding:112px 128px 152px;display:flex;flex-direction:column;justify-content:center;gap:30px">
+<div style="display:flex;flex-direction:column;gap:14px">
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:28px;color:#f2b544">// RECAP</p>
+<h2 style="font-size:68px;font-weight:700;color:#f5f4f0">Four Lines to Remember</h2>
 </div>
-<div style="background:#1f222b;border:1px solid #2a2e3a;border-radius:16px;padding:48px 56px;display:flex;flex-direction:column;gap:10px">
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:27px;color:#e8e6df">def get_state(self, thread_id: str) -> list:</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:27px;color:#5fd68f">&nbsp;&nbsp;&nbsp;&nbsp;return self.checkpointer.get_messages(thread_id)</p>
+<div style="display:flex;gap:22px">
+<div style="flex:1;background:#14161c;border:1px solid #2a2e3a;border-radius:14px;padding:22px 26px;display:flex;flex-direction:column;gap:8px">
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:22px;color:#f2b544">01</p>
+<h3 style="font-size:24px;font-weight:600;color:#f5f4f0">Tools are functions</h3>
+<p style="font-size:19px;color:#c7cbd6">The docstring and signature are the schema. No BaseTool subclass required.</p>
 </div>
-<p style="font-size:30px;color:#a6abba"><b style="color:#c7cbd6;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">DeepAgent</b> doesn&rsquo;t store the conversation itself &mdash; the checkpointer does. <b style="color:#c7cbd6;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">get_state()</b> is the one sanctioned read, so the app never has to know <b style="color:#c7cbd6;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">agent.checkpointer</b> exists. Streamlit uses it to slice out each turn&rsquo;s trajectory &mdash; the same role 01&rsquo;s <b style="color:#c7cbd6;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">agent.get_state(config).values["messages"]</b> plays.</p>
-<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-workshop &middot; code walkthrough</p>
-<p style="position:absolute;right:128px;bottom:64px;font-size:24px;color:#a6abba">12 of 16</p>
-</section>
+<div style="flex:1;background:#14161c;border:1px solid #2a2e3a;border-radius:14px;padding:22px 26px;display:flex;flex-direction:column;gap:8px">
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:22px;color:#5fd68f">02</p>
+<h3 style="font-size:24px;font-weight:600;color:#f5f4f0">Memory is a dict</h3>
+<p style="font-size:19px;color:#c7cbd6"><b style="color:#e8e6df">thread_id</b> is the key; <b style="color:#e8e6df">append()</b> is the only write.</p>
 </div>
-<div class="slide-stage" data-index="14">
-<section id="code02-react-loop" data-transition="fade" style="background:#14161c;color:#e8e6df;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;justify-content:flex-start;gap:40px">
-<div style="display:flex;flex-direction:column;gap:16px">
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:28px;color:#f2b544">03 &middot; DEEPAGENT</p>
-<h2 style="font-size:72px;font-weight:700;color:#f5f4f0">invoke(): The Loop, Spelled Out</h2>
+<div style="flex:1;background:#14161c;border:1px solid #2a2e3a;border-radius:14px;padding:22px 26px;display:flex;flex-direction:column;gap:8px">
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:22px;color:#c7cbd6">03</p>
+<h3 style="font-size:24px;font-weight:600;color:#f5f4f0">Agent is a loop</h3>
+<p style="font-size:19px;color:#c7cbd6">No <b style="color:#e8e6df">tool_calls</b> means answer; otherwise dispatch and append.</p>
 </div>
-<div style="background:#1f222b;border:1px solid #2a2e3a;border-radius:16px;padding:40px 56px;display:flex;flex-direction:column;gap:8px">
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:25px;color:#e8e6df">for _ in range(max_steps):</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:25px;color:#5fd68f">&nbsp;&nbsp;&nbsp;&nbsp;ai_message = self.llm.invoke(messages, tools=schemas)</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:25px;color:#e8e6df">&nbsp;&nbsp;&nbsp;&nbsp;checkpointer.append(thread_id, ai_message)</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:25px;color:#5fd68f">&nbsp;&nbsp;&nbsp;&nbsp;if not ai_message.tool_calls:</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:25px;color:#5fd68f">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return ai_message.content</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:25px;color:#e8e6df">&nbsp;&nbsp;&nbsp;&nbsp;for call in ai_message.tool_calls:</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:25px;color:#e8e6df">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;result = tools_by_name[call["name"]](**call["args"])</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:25px;color:#e8e6df">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;checkpointer.append(thread_id, ToolMessage(result, ...))</p>
-</div>
-<p style="font-size:28px;color:#a6abba">No LangGraph node graph &mdash; just a <b style="color:#c7cbd6">for</b> loop. <b style="color:#5fd68f">Thought</b> (model call) &rarr; <b style="color:#5fd68f">Action</b> (tool dispatch) &rarr; <b style="color:#5fd68f">Observation</b> (ToolMessage appended) &rarr; repeat, until the model answers without a tool call or <b style="color:#c7cbd6;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">max_steps</b> runs out.</p>
-<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-workshop &middot; code walkthrough</p>
-<p style="position:absolute;right:128px;bottom:64px;font-size:24px;color:#a6abba">13 of 16</p>
-</section>
-</div>
-<div class="slide-stage" data-index="15">
-<section id="code02-loop-dispatch" data-transition="fade" style="background:#14161c;color:#e8e6df;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;justify-content:flex-start;gap:40px">
-<div style="display:flex;flex-direction:column;gap:16px">
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:28px;color:#f2b544">03 &middot; DEEPAGENT</p>
-<h2 style="font-size:72px;font-weight:700;color:#f5f4f0">Dispatching a Tool Call</h2>
-</div>
-<div style="background:#1f222b;border:1px solid #2a2e3a;border-radius:16px;padding:40px 56px;display:flex;flex-direction:column;gap:8px">
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:27px;color:#e8e6df">for tool_call in ai_message.tool_calls:</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:27px;color:#e8e6df">&nbsp;&nbsp;&nbsp;&nbsp;tool = self.tools_by_name[tool_call["name"]]</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:27px;color:#5fd68f">&nbsp;&nbsp;&nbsp;&nbsp;result = tool(**tool_call["args"])</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:27px;color:#e8e6df">&nbsp;&nbsp;&nbsp;&nbsp;checkpointer.append(thread_id, ToolMessage(</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:27px;color:#e8e6df">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;content=str(result), tool_call_id=tool_call["id"]))</p>
-</div>
-<p style="font-size:28px;color:#a6abba"><b style="color:#c7cbd6;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">tool_calls</b> comes back as a list of <b style="color:#c7cbd6">{name, args, id}</b> dicts &mdash; <b style="color:#c7cbd6;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">tools_by_name</b> looks up the right plain function and calls it with <b style="color:#c7cbd6;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">**args</b>, same as calling it directly in Python. The result is tagged with <b style="color:#c7cbd6;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">tool_call_id</b> so the model can match it back to its request.</p>
-<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-workshop &middot; code walkthrough</p>
-<p style="position:absolute;right:128px;bottom:64px;font-size:24px;color:#a6abba">14 of 16</p>
-</section>
-</div>
-<div class="slide-stage" data-index="16">
-<section id="code02-deepagent-trace" data-transition="fade" style="background:#14161c;color:#e8e6df;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;justify-content:flex-start;gap:40px">
-<div style="display:flex;flex-direction:column;gap:16px">
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:28px;color:#f2b544">03 &middot; DEEPAGENT</p>
-<h2 style="font-size:72px;font-weight:700;color:#f5f4f0">One Trace Per Turn</h2>
-</div>
-<div style="background:#1f222b;border:1px solid #2a2e3a;border-radius:16px;padding:40px 56px;display:flex;flex-direction:column;gap:8px">
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:26px;color:#5fd68f">@mlflow.trace(name="DeepAgent.invoke", span_type="AGENT")</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:26px;color:#e8e6df">def invoke(self, question, thread_id, max_steps):</p>
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:26px;color:#e8e6df">&nbsp;&nbsp;&nbsp;&nbsp;...</p>
-</div>
-<p style="font-size:27px;color:#a6abba">Without it, <b style="color:#c7cbd6;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">mlflow.langchain.autolog()</b> starts a new top-level trace at every <b style="color:#c7cbd6;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">self.llm.invoke()</b> call inside the loop &mdash; there&rsquo;s no LangGraph Runnable here to nest them under, unlike 01. Confirmed by actually checking: a 3-tool-call question logged <b style="color:#c7cbd6">3 separate root traces</b> before this decorator, <b style="color:#5fd68f">1 trace with 3 nested spans</b> after. One parent span per turn, not per model call.</p>
-<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-workshop &middot; code walkthrough</p>
-<p style="position:absolute;right:128px;bottom:64px;font-size:24px;color:#a6abba">15 of 16</p>
-</section>
-</div>
-<div class="slide-stage" data-index="17">
-<section id="code02-compare" data-transition="fade" style="background:#14161c;color:#e8e6df;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;justify-content:flex-start;gap:40px">
-<div style="display:flex;flex-direction:column;gap:16px">
-<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:28px;color:#f2b544">04 &middot; COMPARE</p>
-<h2 style="font-size:72px;font-weight:700;color:#f5f4f0">Framework vs. Explicit</h2>
-</div>
-<div style="display:flex;gap:32px;flex:1">
-<div style="flex:1;display:flex;flex-direction:column;gap:24px;background:#1f222b;border:1px solid #f2b544;border-radius:16px;padding:40px">
-<h3 style="font-size:30px;font-weight:600;color:#f2b544">01 &middot; deepagents</h3>
-<p style="font-size:24px;color:#c7cbd6"><b style="color:#e8e6df">Tools</b> &mdash; SQLDatabaseToolkit.get_tools()</p>
-<p style="font-size:24px;color:#c7cbd6"><b style="color:#e8e6df">Binding</b> &mdash; model.bind_tools(tools)</p>
-<p style="font-size:24px;color:#c7cbd6"><b style="color:#e8e6df">Loop</b> &mdash; compiled into a LangGraph graph</p>
-<p style="font-size:24px;color:#c7cbd6"><b style="color:#e8e6df">Memory</b> &mdash; LangGraph InMemorySaver + thread_id</p>
-<p style="font-size:24px;color:#c7cbd6"><b style="color:#e8e6df">Tracing</b> &mdash; automatic, nested under one graph trace</p>
-</div>
-<div style="flex:1;display:flex;flex-direction:column;gap:24px;background:#1f222b;border:1px solid #5fd68f;border-radius:16px;padding:40px">
-<h3 style="font-size:30px;font-weight:600;color:#5fd68f">02 &middot; Explicit</h3>
-<p style="font-size:24px;color:#c7cbd6"><b style="color:#e8e6df">Tools</b> &mdash; plain functions, read by ModelTools</p>
-<p style="font-size:24px;color:#c7cbd6"><b style="color:#e8e6df">Binding</b> &mdash; model.invoke(messages, tools=schemas)</p>
-<p style="font-size:24px;color:#c7cbd6"><b style="color:#e8e6df">Loop</b> &mdash; a plain Python for loop</p>
-<p style="font-size:24px;color:#c7cbd6"><b style="color:#e8e6df">Memory</b> &mdash; a hand-rolled InMemorySaver dict</p>
-<p style="font-size:24px;color:#c7cbd6"><b style="color:#e8e6df">Tracing</b> &mdash; manual @mlflow.trace on invoke()</p>
+<div style="flex:1;background:#14161c;border:1px solid #2a2e3a;border-radius:14px;padding:22px 26px;display:flex;flex-direction:column;gap:8px">
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:22px;color:#f2b544">04</p>
+<h3 style="font-size:24px;font-weight:600;color:#f5f4f0">Tracing is a decorator</h3>
+<p style="font-size:19px;color:#c7cbd6">One parent span per turn beats one root trace per model call.</p>
 </div>
 </div>
-<p style="font-size:28px;color:#a6abba">Same shape, same ReAct pattern &mdash; <b style="color:#c7cbd6">01</b> gets there faster, <b style="color:#c7cbd6">02</b> makes every step visible.</p>
-<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-workshop &middot; code walkthrough</p>
-<p style="position:absolute;right:128px;bottom:64px;font-size:24px;color:#a6abba">16 of 16</p>
+<div style="background:#14161c;border:1px solid #2a2e3a;border-radius:16px;padding:22px 30px;display:flex;flex-direction:column;gap:6px">
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:22px;color:#5fd68f">$ uv run streamlit run 02_deep_agent_detail.py</p>
+<p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:22px;color:#5fd68f">$ uv run mlflow ui --backend-store-uri sqlite:///data/mlflow.db</p>
+</div>
+<p style="font-size:23px;color:#a6abba">Read the file top to bottom: <b style="color:#c7cbd6">SQLTools</b> &rarr; <b style="color:#c7cbd6">ModelTools</b> &rarr; <b style="color:#c7cbd6">InMemorySaver</b> &rarr; <b style="color:#c7cbd6">DeepAgent</b> &rarr; <b style="color:#c7cbd6">build_agent()</b>.</p>
+<p style="position:absolute;left:128px;bottom:60px;font-size:23px;color:#a6abba">agents-tutorial &middot; code walkthrough</p>
+<p style="position:absolute;right:128px;bottom:60px;font-size:23px;color:#a6abba">12 of 12</p>
 </section>
 </div>
 </div>
-<div class="counter" id="counter">1 / 18</div>
+<div class="counter" id="counter">1 / 14</div>
 <div class="hint" id="hint">&larr; &rarr; to navigate</div>
 <script>
 (function() {

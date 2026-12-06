@@ -1,4 +1,4 @@
-# Agents Workshop
+# Agents Tutorial
 
 A Streamlit chat app that answers questions about a SQL database using a
 LangChain "deep agent" running on a local Ollama model, with MLflow tracing.
@@ -30,7 +30,7 @@ Download and install Ollama from [ollama.com/download](https://ollama.com/downlo
 Then pull the default model used by this app:
 
 ```bash
-ollama pull qwen3.5:4b-mlx
+ollama pull qwen3.5:4b
 ```
 
 Make sure Ollama is running (it starts automatically after install, or run `ollama serve`).

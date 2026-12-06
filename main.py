@@ -1,5 +1,5 @@
 def main():
-    print("Hello from agents-workshop!")
+    print("Hello from agents-tutorial!")
 
 
 if __name__ == "__main__":

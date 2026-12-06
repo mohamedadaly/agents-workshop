@@ -41,7 +41,7 @@ html,body{height:100%;background:#05060a;overflow:hidden;}
 <p style="font-size:32px;color:#a6abba">&rarr;</p>
 <div style="border:1px solid #f2b544;border-radius:16px;padding:24px 36px;background:#14161c"><p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:28px;color:#f2b544">Answer + Source</p></div>
 </div>
-<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-workshop &middot; RAG agent</p>
+<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-tutorial &middot; RAG agent</p>
 </section>
 </div>
 <div class="slide-stage" data-index="1">
@@ -85,7 +85,7 @@ html,body{height:100%;background:#05060a;overflow:hidden;}
 <p style="font-size:26px;color:#c7cbd6">Question &rarr; retrieve real passages &rarr; model reads them &rarr; answer, grounded in text it can cite.</p>
 </div>
 </div>
-<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-workshop &middot; RAG agent</p>
+<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-tutorial &middot; RAG agent</p>
 <p style="position:absolute;right:128px;bottom:64px;font-size:24px;color:#a6abba">1 of 11</p>
 </section>
 </div>
@@ -115,7 +115,7 @@ html,body{height:100%;background:#05060a;overflow:hidden;}
 <p style="font-size:26px;color:#c7cbd6">Your company&rsquo;s docs site or one specific PDF were never training data &mdash; too private, or too narrow, to have been baked in at all.</p>
 </div>
 </div>
-<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-workshop &middot; RAG agent</p>
+<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-tutorial &middot; RAG agent</p>
 <p style="position:absolute;right:128px;bottom:64px;font-size:24px;color:#a6abba">2 of 11</p>
 </section>
 </div>
@@ -150,7 +150,7 @@ html,body{height:100%;background:#05060a;overflow:hidden;}
 </div>
 </div>
 <p style="font-size:28px;color:#a6abba">The expensive part &mdash; embedding every chunk &mdash; happens once, up front. Every question after that only embeds the (short) query and searches vectors already sitting in the index.</p>
-<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-workshop &middot; RAG agent</p>
+<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-tutorial &middot; RAG agent</p>
 <p style="position:absolute;right:128px;bottom:64px;font-size:24px;color:#a6abba">3 of 11</p>
 </section>
 </div>
@@ -186,7 +186,7 @@ html,body{height:100%;background:#05060a;overflow:hidden;}
 <p style="font-size:22px;color:#c7cbd6">Chroma persists every vector, its text, and its citation to disk &mdash; keyed so it&rsquo;s only ever built once.</p>
 </div>
 </div>
-<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-workshop &middot; RAG agent</p>
+<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-tutorial &middot; RAG agent</p>
 <p style="position:absolute;right:128px;bottom:64px;font-size:24px;color:#a6abba">4 of 11</p>
 </section>
 </div>
@@ -242,7 +242,7 @@ html,body{height:100%;background:#05060a;overflow:hidden;}
 </div>
 </div>
 </div>
-<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-workshop &middot; RAG agent</p>
+<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-tutorial &middot; RAG agent</p>
 <p style="position:absolute;right:128px;bottom:64px;font-size:24px;color:#a6abba">5 of 11</p>
 </section>
 </div>
@@ -261,7 +261,7 @@ html,body{height:100%;background:#05060a;overflow:hidden;}
 <p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:24px;color:#5fd68f">&nbsp;&nbsp;&nbsp;&nbsp;self.vectorstore.add_documents(pdf_chunks + web_chunks)</p>
 </div>
 <p style="font-size:28px;color:#a6abba"><b style="color:#c7cbd6;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">db_path</b> is a hash of (PDF bytes, crawl URL, embedding model), under <b style="color:#c7cbd6;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">data/</b>. The same trio reopens the existing Chroma collection instantly &mdash; change any one of them and a fresh collection builds instead of mixing with stale vectors from a different document or model.</p>
-<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-workshop &middot; RAG agent</p>
+<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-tutorial &middot; RAG agent</p>
 <p style="position:absolute;right:128px;bottom:64px;font-size:24px;color:#a6abba">6 of 11</p>
 </section>
 </div>
@@ -280,7 +280,7 @@ html,body{height:100%;background:#05060a;overflow:hidden;}
 <div style="border:1px solid #2a2e3a;border-radius:999px;padding:14px 24px;background:#1f222b"><p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:22px;color:#c7cbd6">source: file path + page</p></div>
 <div style="border:1px solid #2a2e3a;border-radius:999px;padding:14px 24px;background:#1f222b"><p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:22px;color:#c7cbd6">source: url</p></div>
 </div>
-<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-workshop &middot; RAG agent</p>
+<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-tutorial &middot; RAG agent</p>
 <p style="position:absolute;right:128px;bottom:64px;font-size:24px;color:#a6abba">7 of 11</p>
 </section>
 </div>
@@ -303,7 +303,7 @@ html,body{height:100%;background:#05060a;overflow:hidden;}
 <p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:22px;color:#e8e6df">[Source: https://docs.incorta.com/latest/blueprints-all]</p>
 </div>
 </div>
-<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-workshop &middot; RAG agent</p>
+<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-tutorial &middot; RAG agent</p>
 <p style="position:absolute;right:128px;bottom:64px;font-size:24px;color:#a6abba">8 of 11</p>
 </section>
 </div>
@@ -333,7 +333,7 @@ html,body{height:100%;background:#05060a;overflow:hidden;}
 <p style="font-size:25px;color:#c7cbd6">If neither tool turns up an answer, say so instead of guessing.</p>
 </div>
 </div>
-<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-workshop &middot; RAG agent</p>
+<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-tutorial &middot; RAG agent</p>
 <p style="position:absolute;right:128px;bottom:64px;font-size:24px;color:#a6abba">9 of 11</p>
 </section>
 </div>
@@ -351,7 +351,7 @@ html,body{height:100%;background:#05060a;overflow:hidden;}
 <p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:21px;color:#e8e6df;line-height:1.35">If none of the tools turn up an answer, say so instead of guessing.</p>
 <p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:21px;color:#e8e6df;line-height:1.35">Answer in plain language. Do not describe your search process beyond the required source citation.</p>
 </div>
-<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-workshop &middot; RAG agent</p>
+<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-tutorial &middot; RAG agent</p>
 <p style="position:absolute;right:128px;bottom:64px;font-size:24px;color:#a6abba">10 of 11</p>
 </section>
 </div>
@@ -369,7 +369,7 @@ html,body{height:100%;background:#05060a;overflow:hidden;}
 <p style="font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;font-size:25px;color:#5fd68f">&nbsp;&nbsp;&nbsp;&nbsp;checkpointer=InMemorySaver())</p>
 </div>
 <p style="font-size:28px;color:#a6abba">The exact same <b style="color:#c7cbd6;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">create_deep_agent(model, tools, system_prompt, checkpointer)</b> shape as 01&rsquo;s SQL agent &mdash; only the tools changed. The ReAct loop, the planning, the per-thread memory, and MLflow tracing all come from the same <b style="color:#c7cbd6;font-family:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">deepagents</b> framework, untouched.</p>
-<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-workshop &middot; RAG agent</p>
+<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#a6abba">agents-tutorial &middot; RAG agent</p>
 <p style="position:absolute;right:128px;bottom:64px;font-size:24px;color:#a6abba">11 of 11</p>
 </section>
 </div>
