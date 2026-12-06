@@ -1,8 +1,7 @@
-# 01 — Deep Agents
 
-> **Agents Tutorial** · Smart Agents in 10 minutes: SQL Agent
->
-> A local SQL agent built with LangChain's `deepagents`, `langchain-community`, Ollama, Streamlit, and MLflow. This document follows the tutorial deck: **Setup → Code Walkthrough → The ReAct Pattern**.
+# Agents Tutorial 1: · Smart Agents in 10 minutes: SQL Agent
+
+We will learn how to build a local Smart SQL Agent in 10 minutes using LanChain, Ollama, Streamlit, and MLflow. We will setup the environment, download the packages and model, and interact with it in no time.
 
 ---
 
