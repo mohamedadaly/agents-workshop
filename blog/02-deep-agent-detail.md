@@ -10,6 +10,35 @@ This post walks through that file from top to bottom: how tools become JSON sche
 
 > The deck that accompanies this post is [`slides/02-Deep Agent Details.html`](../slides/02-Deep%20Agent%20Details.html).
 
+## Contents
+
+- [Why rebuild it explicitly?](#why-rebuild-it-explicitly)
+- [The file in one map](#the-file-in-one-map)
+- [Run it](#run-it)
+- [1. Tools: plain Python, no toolkit](#1-tools-plain-python-no-toolkit)
+  - [`SQLTools`: four bound methods](#sqltools-four-bound-methods)
+  - [The four SQL tools](#the-four-sql-tools)
+  - [The search tool](#the-search-tool)
+  - [Why `NoThrow` matters](#why-nothrow-matters)
+- [2. From docstring to JSON schema](#2-from-docstring-to-json-schema)
+  - [Step 1: split the docstring](#step-1-split-the-docstring)
+  - [Step 2: parse the argument docs](#step-2-parse-the-argument-docs)
+  - [Step 3: read the signature](#step-3-read-the-signature)
+  - [Why not just call `bind_tools()`?](#why-not-just-call-bind_tools)
+- [3. Memory: a dict with a `thread_id`](#3-memory-a-dict-with-a-thread_id)
+  - [One `thread_id`, every turn](#one-thread_id-every-turn)
+- [4. `DeepAgent`: the harness](#4-deepagent-the-harness)
+  - [`__init__`](#__init__)
+  - [How the model sees a turn](#how-the-model-sees-a-turn)
+  - [The loop](#the-loop)
+- [5. Wiring it into Streamlit](#5-wiring-it-into-streamlit)
+  - [`build_agent()`](#build_agent)
+  - [Connect and chat](#connect-and-chat)
+  - [Rendering the trajectory](#rendering-the-trajectory)
+- [6. Tracing: one turn, one trace](#6-tracing-one-turn-one-trace)
+- [7. Failure modes worth knowing](#7-failure-modes-worth-knowing)
+- [8. What to try next](#8-what-to-try-next)
+
 ---
 
 ## Why rebuild it explicitly?
